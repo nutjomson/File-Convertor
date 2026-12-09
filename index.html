@@ -174,6 +174,10 @@
         .paint-toolbar button.active { background: var(--primary-color); border-color: #3b82f6; color: white; }
         .paint-divider { width: 1px; height: 25px; background: #475569; margin: 0 4px; }
         .editor-help { width:100%; padding:10px 14px; border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; border-radius:8px; font-size:13px; line-height:1.55; }
+        .inline-pdf-text-editor { position:absolute; z-index:20; min-width:100px; min-height:32px; padding:3px 5px; border:2px solid #0284c7; border-radius:3px; background:#fff; color:#111; resize:both; outline:none; box-shadow:0 3px 12px #0003; font-family:Tahoma,sans-serif; }
+        .pdf-object-manager { width:100%; padding:10px; border:1px solid var(--card-border); border-radius:8px; background:var(--box-bg); }
+        .pdf-object-manager button { margin:4px; padding:6px 9px; border:1px solid var(--card-border); border-radius:5px; background:var(--card-bg); color:var(--text-main); cursor:pointer; }
+        .pdf-object-manager button.active { outline:2px solid #0284c7; }
         .canvas-wrapper canvas { cursor: crosshair; }
         .paint-toolbar button:disabled { opacity:.45; cursor:not-allowed; }
         #btn-tool-select.active { background:#0f766e; border-color:#14b8a6; }
@@ -623,6 +627,8 @@
 
                     <div class="paint-divider"></div>
 
+                    <button onclick="editSelectedText()" style="background:#0369a1;">แก้ข้อความที่เลือก</button>
+                    <button onclick="duplicateSelectedObject()" style="background:#0f766e;">ทำสำเนาวัตถุ</button>
                     <button onclick="deleteSelectedObject()" style="background:#b45309;">ลบวัตถุที่เลือก</button>
                     <button onclick="undoPaint()" style="background:#4b5563;">↩️ ย้อนกลับ</button>
                     <button onclick="redoPaint()" style="background:#4b5563;">↪️ ทำซ้ำ</button>
@@ -633,6 +639,7 @@
             <div class="canvas-wrapper" id="canvas-wrapper">
                 <canvas id="editor-canvas"></canvas>
             </div>
+            <div id="pdf-object-manager" class="pdf-object-manager" aria-live="polite"><strong>วัตถุบนหน้านี้</strong><div id="pdf-object-list">ยังไม่มีวัตถุที่เพิ่ม</div></div>
 
             <div class="page-navigator" style="color:var(--text-main);">
                 <button id="btn-edit-prev" onclick="changeEditPage(-1)">◀️ หน้าก่อนหน้า</button>
@@ -1864,8 +1871,8 @@ function createLocalOcrWorker(lang) {
         }
 
         function replaceExistingPdfText(hit) {
-            const replacement = prompt('แก้ไขข้อความเดิม:', hit.text);
-            if (replacement === null || replacement === hit.text) return;
+            const replacement = hit.text;
+            if (replacement === null) return;
             const mask = {type:'mask', x1:hit.x-2, y1:hit.y-2, x2:hit.x+hit.w+2, y2:hit.y+hit.h+2, color:'#ffffff', strokeWidth:1};
             const text = {
                 type:'text', x:hit.x, y:hit.y+hit.h*0.88, text:replacement,
@@ -1876,8 +1883,21 @@ function createLocalOcrWorker(lang) {
             pageRedoStack[editCurrentPage] = [];
             selectedShapeIndex = pageShapes[editCurrentPage].length - 1;
             redrawPaintCanvas();
-            document.getElementById('edit-status').innerText = 'แทนที่ข้อความบนหน้าเอกสารแล้ว (ยังสามารถ Undo ได้)';
+            editSelectedText();
+            document.getElementById('edit-status').innerText = 'เลือกข้อความเดิมแล้ว: แก้ไขในช่องข้อความบนหน้าเอกสารได้ทันที';
         }
+
+        // Double-click an existing overlay text object to edit it in place.
+        editorCanvas.addEventListener('dblclick', (e) => {
+            if (!editPdfDoc || currentPaintTool !== 'select') return;
+            const pos = getCanvasMousePos(e);
+            const shapes = pageShapes[editCurrentPage] || [];
+            for (let i = shapes.length - 1; i >= 0; i--) {
+                if (shapes[i].type === 'text' && hitTestShape(shapes[i], pos.x, pos.y)) {
+                    selectedShapeIndex = i; redrawPaintCanvas(); editSelectedText(); return;
+                }
+            }
+        });
 
         // Mouse Handlers
         editorCanvas.addEventListener('mousedown', (e) => {
@@ -2194,6 +2214,92 @@ function createLocalOcrWorker(lang) {
             ctx.restore();
         }
 
+        // Inline text editing: edits the overlay object without using a blocking prompt.
+        let activeInlineEditor = null;
+        function editSelectedText() {
+            const shape = (pageShapes[editCurrentPage] || [])[selectedShapeIndex];
+            if (!shape || shape.type !== 'text') {
+                document.getElementById('edit-status').innerText = 'เลือกวัตถุข้อความก่อนจึงจะแก้ไขได้';
+                return;
+            }
+            closeInlineTextEditor(false);
+            const wrapper = document.getElementById('canvas-wrapper');
+            const rect = editorCanvas.getBoundingClientRect();
+            const wrapRect = wrapper.getBoundingClientRect();
+            const scaleX = rect.width / editorCanvas.width;
+            const scaleY = rect.height / editorCanvas.height;
+            const editor = document.createElement('textarea');
+            editor.className = 'inline-pdf-text-editor';
+            editor.value = shape.text || '';
+            editor.rows = Math.max(1, (shape.text || '').split('\\n').length);
+            editor.style.left = (editorCanvas.offsetLeft + shape.x * scaleX) + 'px';
+            editor.style.top = (editorCanvas.offsetTop + (shape.y - shape.fontSize) * scaleY) + 'px';
+            editor.style.width = Math.max(120, Math.min(480, (editorCanvas.width - shape.x) * scaleX)) + 'px';
+            editor.style.height = Math.max(38, shape.fontSize * scaleY * 1.8) + 'px';
+            editor.style.fontSize = Math.max(10, shape.fontSize * scaleY) + 'px';
+            editor.style.fontFamily = shape.fontFamily || 'Tahoma';
+            wrapper.appendChild(editor);
+            activeInlineEditor = {element:editor, index:selectedShapeIndex, original:shape.text || ''};
+            editor.focus();
+            editor.select();
+            editor.addEventListener('keydown', ev => {
+                if (ev.key === 'Escape') { ev.preventDefault(); closeInlineTextEditor(false); }
+                if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); closeInlineTextEditor(true); }
+            });
+            editor.addEventListener('blur', () => {
+                if (activeInlineEditor && activeInlineEditor.element === editor) closeInlineTextEditor(true);
+            });
+            document.getElementById('edit-status').innerText = 'แก้ข้อความได้ทันที · Ctrl/⌘ + Enter เพื่อบันทึก · Esc เพื่อยกเลิก';
+        }
+
+        function closeInlineTextEditor(save) {
+            if (!activeInlineEditor) return;
+            const current = activeInlineEditor;
+            activeInlineEditor = null;
+            const value = current.element.value;
+            current.element.remove();
+            if (save && pageShapes[editCurrentPage] && pageShapes[editCurrentPage][current.index] &&
+                pageShapes[editCurrentPage][current.index].type === 'text' && value !== current.original) {
+                pageShapes[editCurrentPage][current.index].text = value;
+                pageRedoStack[editCurrentPage] = [];
+            }
+            redrawPaintCanvas();
+        }
+
+        function duplicateSelectedObject() {
+            const shapes = pageShapes[editCurrentPage] || [];
+            if (selectedShapeIndex < 0 || !shapes[selectedShapeIndex]) {
+                document.getElementById('edit-status').innerText = 'เลือกวัตถุที่ต้องการทำสำเนาก่อน';
+                return;
+            }
+            const source = shapes[selectedShapeIndex];
+            const copy = {...source, x:source.x, y:source.y};
+            if (source.path) copy.path = source.path.map(p => ({x:p.x+18,y:p.y+18}));
+            if (source.x !== undefined) { copy.x = source.x + 18; copy.y = source.y + 18; }
+            if (source.x1 !== undefined) { copy.x1 += 18; copy.x2 += 18; copy.y1 += 18; copy.y2 += 18; }
+            if (source.type === 'image') copy.img = source.img;
+            shapes.push(copy);
+            selectedShapeIndex = shapes.length - 1;
+            pageRedoStack[editCurrentPage] = [];
+            redrawPaintCanvas();
+        }
+
+        function renderPdfObjectManager() {
+            const list = document.getElementById('pdf-object-list');
+            if (!list) return;
+            const shapes = pageShapes[editCurrentPage] || [];
+            list.replaceChildren();
+            if (!shapes.length) { list.textContent = 'ยังไม่มีวัตถุที่เพิ่ม'; return; }
+            shapes.forEach((shape, index) => {
+                const button = document.createElement('button');
+                const typeName = shape.type === 'text' ? 'ข้อความ' : shape.type === 'image' ? 'รูปภาพ' : shape.type === 'mask' ? 'ปิดทับ' : 'รูปทรง/เส้น';
+                button.textContent = (index + 1) + '. ' + typeName + (shape.type === 'text' ? ': ' + (shape.text || '').slice(0, 32) : '');
+                button.className = index === selectedShapeIndex ? 'active' : '';
+                button.addEventListener('click', () => { selectedShapeIndex = index; redrawPaintCanvas(); });
+                list.appendChild(button);
+            });
+        }
+
         function deleteSelectedObject() {
             if (selectedShapeIndex < 0 || !pageShapes[editCurrentPage]) {
                 document.getElementById('edit-status').innerText = 'กรุณาเลือกวัตถุที่เพิ่มไว้ก่อน';
@@ -2233,6 +2339,7 @@ function createLocalOcrWorker(lang) {
                     ctx.restore();
                 }
             });
+            renderPdfObjectManager();
         }
 
         function undoPaint() {
