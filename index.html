@@ -849,23 +849,74 @@ function createLocalOcrWorker(lang) {
 
         // Drag and Drop Helper
         document.querySelectorAll('.box').forEach(box => {
-            box.addEventListener('dragover', (e) => {
+            box.addEventListener('dragenter', (e) => {
                 e.preventDefault();
                 box.classList.add('dragover');
             });
-
-            box.addEventListener('dragleave', () => box.classList.remove('dragover'));
-
+            box.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+                box.classList.add('dragover');
+            });
+            box.addEventListener('dragleave', (e) => {
+                if (!box.contains(e.relatedTarget)) box.classList.remove('dragover');
+            });
             box.addEventListener('drop', (e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 box.classList.remove('dragover');
-                const files = e.dataTransfer.files;
+                const files = Array.from(e.dataTransfer && e.dataTransfer.files || []);
                 const fileInput = box.querySelector('input[type="file"]');
-                if (files.length > 0 && fileInput) {
-                    fileInput.files = files;
-                    fileInput.dispatchEvent(new Event('change'));
+                if (!files.length || !fileInput) return;
+                const accepted = fileInput.accept;
+                const file = files[0];
+                if (accepted.includes('application/pdf') &&
+                    file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    const statusId = fileInput.id === 'edit-pdf-input' ? 'edit-status' : null;
+                    if (statusId) document.getElementById(statusId).innerText = 'กรุณาวางไฟล์ PDF เท่านั้น';
+                    return;
+                }
+                try {
+                    const transfer = new DataTransfer();
+                    files.forEach(f => transfer.items.add(f));
+                    fileInput.files = transfer.files;
+                    fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+                } catch (err) {
+                    console.error('Drag and drop failed:', err);
+                    const statusId = fileInput.id === 'edit-pdf-input' ? 'edit-status' : null;
+                    if (statusId) document.getElementById(statusId).innerText = 'รับไฟล์ที่ลากมาไม่สำเร็จ กรุณากดเลือกไฟล์แทน';
                 }
             });
+        });
+
+        // Also accept a PDF dropped anywhere in the PDF Editor tab, not only on its dashed box.
+        document.addEventListener('dragover', (e) => {
+            const editorTab = document.getElementById('pdfeditor');
+            if (editorTab && editorTab.classList.contains('active')) {
+                e.preventDefault();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+            }
+        });
+        document.addEventListener('drop', (e) => {
+            const editorTab = document.getElementById('pdfeditor');
+            if (!editorTab || !editorTab.classList.contains('active') ||
+                (e.target && e.target.closest && e.target.closest('.box'))) return;
+            e.preventDefault();
+            const files = Array.from(e.dataTransfer && e.dataTransfer.files || []);
+            if (!files.length) return;
+            const file = files.find(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+            const status = document.getElementById('edit-status');
+            if (!file) { status.innerText = 'กรุณาลากไฟล์ PDF มาวาง'; return; }
+            const input = document.getElementById('edit-pdf-input');
+            try {
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                input.files = transfer.files;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            } catch (err) {
+                console.error('PDF editor drop failed:', err);
+                status.innerText = 'รับไฟล์ที่ลากมาไม่สำเร็จ กรุณากดเลือกไฟล์แทน';
+            }
         });
 
         // ================= 1. PDF to Image =================
