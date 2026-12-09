@@ -1763,8 +1763,10 @@ function createLocalOcrWorker(lang) {
                 status.innerText = `โหลดสำเร็จ! รวมทั้งหมด ${editTotalPages} หน้า`;
                 await renderEditPage(editCurrentPage);
             } catch (err) {
-                console.error(err);
-                status.innerText = 'เกิดข้อผิดพลาดในการเปิดไฟล์ PDF';
+                console.error('PDF editor failed to open file:', err);
+                const detail = err && err.message ? err.message : String(err);
+                status.innerText = 'เปิดไฟล์ PDF ไม่สำเร็จ: ' + detail;
+                document.getElementById('editor-workspace').style.display = 'none';
             }
         });
 
@@ -1781,25 +1783,33 @@ function createLocalOcrWorker(lang) {
 
             await page.render({ canvasContext: ctx, viewport: viewport }).promise;
 
-            // Build clickable text regions from the PDF text layer.
-            // These regions allow users to select and replace existing text visually.
-            const textContent = await page.getTextContent();
-            pageTextHitBoxes[pageNum] = textContent.items
-                .filter(item => item.str && item.str.trim())
-                .map(item => {
-                    const tx = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
-                    const h = Math.max(10, Math.abs(item.height || item.transform[3] || 10) * viewport.scale);
-                    const w = Math.max(8, (item.width || item.str.length * 5) * viewport.scale);
-                    return {
-                        text: item.str,
-                        x: tx[0],
-                        y: tx[1] - h,
-                        w,
-                        h,
-                        fontSize: Math.max(8, Math.abs(item.transform[3] || h / viewport.scale) * viewport.scale),
-                        fontFamily: 'Tahoma'
-                    };
-                });
+            // Text extraction is optional: some scanned, encrypted, or malformed PDFs
+            // can render successfully even when their text layer cannot be decoded.
+            // Never block opening the document just because text hitboxes fail.
+            pageTextHitBoxes[pageNum] = [];
+            try {
+                const textContent = await page.getTextContent();
+                pageTextHitBoxes[pageNum] = textContent.items
+                    .filter(item => item.str && item.str.trim() && item.transform)
+                    .map(item => {
+                        const tx = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+                        const h = Math.max(10, Math.abs(item.height || item.transform[3] || 10) * viewport.scale);
+                        const w = Math.max(8, (item.width || item.str.length * 5) * viewport.scale);
+                        return {
+                            text: item.str,
+                            x: tx[0],
+                            y: tx[1] - h,
+                            w,
+                            h,
+                            fontSize: Math.max(8, Math.abs(item.transform[3] || h / viewport.scale) * viewport.scale),
+                            fontFamily: 'Tahoma'
+                        };
+                    });
+            } catch (textError) {
+                console.warn('PDF opened, but text selection is unavailable on this page:', textError);
+                document.getElementById('edit-status').innerText =
+                    'เปิด PDF ได้แล้ว แต่ไม่สามารถอ่านข้อความในหน้านี้ได้ (ยังเพิ่มข้อความ/รูป/วาดทับได้)';
+            }
 
             const bgCanvas = document.createElement('canvas');
             bgCanvas.width = viewport.width;
