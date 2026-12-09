@@ -557,10 +557,15 @@
 
     <!-- ================= แท็บ 4: PDF Paint Editor ================= -->
     <div id="pdfeditor" class="tab-content">
-        <div class="box" onclick="document.getElementById('edit-pdf-input').click()">
+        <div class="box" id="edit-pdf-dropzone">
             <span class="box-icon">📄</span>
             <strong>เลือกไฟล์ PDF เพื่อเปิด Full PDF Editor</strong>
-            <input type="file" id="edit-pdf-input" accept="application/pdf" style="display:none;">
+            <div style="margin-top:12px;">
+                <button type="button" class="btn-action" id="btn-browse-edit-pdf">Browse / เลือกไฟล์ PDF</button>
+            </div>
+            <input type="file" id="edit-pdf-input" accept=".pdf,application/pdf"
+                style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" tabindex="-1" aria-label="เลือกไฟล์ PDF">
+            <div style="font-size:12px;margin-top:8px;color:var(--text-main);">หรือ ลากไฟล์ PDF มาวางในกรอบนี้</div>
         </div>
 
         <div id="edit-status" class="status"></div>
@@ -1786,7 +1791,18 @@ function createLocalOcrWorker(lang) {
         let startX = 0, startY = 0;
         let currentPath = [];
 
-        document.getElementById('edit-pdf-input').addEventListener('change', async function(e) {
+        // Use a dedicated, visible button for the native file picker.
+        const editPdfInput = document.getElementById('edit-pdf-input');
+        const editPdfBrowseButton = document.getElementById('btn-browse-edit-pdf');
+        if (editPdfBrowseButton && editPdfInput) {
+            editPdfBrowseButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                editPdfInput.click();
+            });
+        }
+
+                document.getElementById('edit-pdf-input').addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
