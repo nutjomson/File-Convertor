@@ -1965,16 +1965,45 @@ function createLocalOcrWorker(lang) {
         editorCanvas.addEventListener('touchstart', (e) => {
             if (!editPdfDoc) return;
             e.preventDefault();
-            isDrawing = true;
             const pos = getCanvasTouchPos(e);
             startX = pos.x; startY = pos.y;
+            if (currentPaintTool === 'select') {
+                const shapes = pageShapes[editCurrentPage] || [];
+                let found = -1;
+                for (let i = shapes.length - 1; i >= 0; i--) {
+                    if (hitTestShape(shapes[i], pos.x, pos.y)) { found = i; break; }
+                }
+                if (found >= 0) {
+                    selectedShapeIndex = found;
+                    dragShapeIndex = found;
+                    dragStartPos = pos;
+                    redrawPaintCanvas();
+                } else {
+                    selectedShapeIndex = -1;
+                    const hit = (pageTextHitBoxes[editCurrentPage] || []).find(t =>
+                        pos.x >= t.x-3 && pos.x <= t.x+t.w+3 && pos.y >= t.y-3 && pos.y <= t.y+t.h+3
+                    );
+                    if (hit) replaceExistingPdfText(hit);
+                    else redrawPaintCanvas();
+                }
+                return;
+            }
+            isDrawing = true;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') currentPath = [{ x: startX, y: startY }];
         }, { passive: false });
 
         editorCanvas.addEventListener('touchmove', (e) => {
-            if (!isDrawing) return;
+            if (!isDrawing && dragShapeIndex < 0) return;
             e.preventDefault();
             const pos = getCanvasTouchPos(e);
+            if (dragShapeIndex >= 0 && currentPaintTool === 'select' && dragStartPos) {
+                const shape = pageShapes[editCurrentPage][dragShapeIndex];
+                moveShape(shape, pos.x - dragStartPos.x, pos.y - dragStartPos.y);
+                dragStartPos = pos;
+                redrawPaintCanvas();
+                return;
+            }
+            if (!isDrawing) return;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') {
                 currentPath.push({ x: pos.x, y: pos.y });
                 redrawPaintCanvas();
@@ -1994,8 +2023,14 @@ function createLocalOcrWorker(lang) {
         }, { passive: false });
 
         editorCanvas.addEventListener('touchend', (e) => {
-            if (!isDrawing) return;
+            if (!isDrawing && dragShapeIndex < 0) return;
             e.preventDefault();
+            if (dragShapeIndex >= 0) {
+                dragShapeIndex = -1;
+                dragStartPos = null;
+                pageRedoStack[editCurrentPage] = [];
+                return;
+            }
             isDrawing = false;
             saveShapeFromPos(getCanvasTouchPos(e));
         }, { passive: false });
