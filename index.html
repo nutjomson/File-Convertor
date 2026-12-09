@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: blob:; connect-src https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com data: blob:; worker-src blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
     <title>โปรแกรมจัดการไฟล์ PDF & รูปภาพ แบบครบวงจร (Pro Ultimate Edition)</title>
 
     <!-- ไลบรารีหลัก -->
-    <script src="./vendor/pdfjs/pdf.min.js" integrity="sha384-uLiAv4VcjM5H2Jsqzl8EajEaxPugj1CIzQaCjQ8c5//vC+elhxO5pZfXGxoLQi1W" crossorigin="anonymous"></script>
-    <script src="./vendor/pdf-lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
-    <script src="./vendor/jspdf/jspdf.umd.min.js" integrity="sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3" crossorigin="anonymous"></script>
-    <script src="./vendor/jszip/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
-    <script src="./vendor/file-saver/FileSaver.min.js" integrity="sha384-PlRSzpewlarQuj5alIadXwjNUX+2eNMKwr0f07ShWYLy8B6TjEbm7ZlcN/ScSbwy" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" integrity="sha384-uLiAv4VcjM5H2Jsqzl8EajEaxPugj1CIzQaCjQ8c5//vC+elhxO5pZfXGxoLQi1W" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" integrity="sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" integrity="sha384-PlRSzpewlarQuj5alIadXwjNUX+2eNMKwr0f07ShWYLy8B6TjEbm7ZlcN/ScSbwy" crossorigin="anonymous"></script>
     
     <!-- Cropper.js CSS & JS -->
-    <link rel="stylesheet" href="./vendor/cropperjs/cropper.min.css" integrity="sha384-oMy41mb/qJnpJlpXOF57hSu2KGi47l/UV9+tPNrBOs7/ap5Vubj/3phrCtjutHMQ" crossorigin="anonymous"/>
-    <script src="./vendor/cropperjs/cropper.min.js" integrity="sha384-r+ljwOAhwY4/kdyzMnuBg7MEVoWpTMp5EYUDntB/E9qzNwL9dAEcNrb2XaV+mJc2" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" integrity="sha384-oMy41mb/qJnpJlpXOF57hSu2KGi47l/UV9+tPNrBOs7/ap5Vubj/3phrCtjutHMQ" crossorigin="anonymous"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js" integrity="sha384-r+ljwOAhwY4/kdyzMnuBg7MEVoWpTMp5EYUDntB/E9qzNwL9dAEcNrb2XaV+mJc2" crossorigin="anonymous"></script>
 
     <!-- SortableJS -->
-    <script src="./vendor/sortablejs/Sortable.min.js" integrity="sha384-eeLEhtwdMwD3X9y+8P3Cn7Idl/M+w8H4uZqkgD/2eJVkWIN1yKzEj6XegJ9dL3q0" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js" integrity="sha384-eeLEhtwdMwD3X9y+8P3Cn7Idl/M+w8H4uZqkgD/2eJVkWIN1yKzEj6XegJ9dL3q0" crossorigin="anonymous"></script>
 
     <!-- Tesseract.js (OCR สำหรับถอดข้อความภาษาไทย/อังกฤษ) -->
-    <script src="./vendor/tesseract/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 
     <style>
         :root {
@@ -173,14 +173,6 @@
         .paint-toolbar button:hover { background: #475569; }
         .paint-toolbar button.active { background: var(--primary-color); border-color: #3b82f6; color: white; }
         .paint-divider { width: 1px; height: 25px; background: #475569; margin: 0 4px; }
-        .editor-help { width:100%; padding:10px 14px; border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; border-radius:8px; font-size:13px; line-height:1.55; }
-        .inline-pdf-text-editor { position:absolute; z-index:20; min-width:100px; min-height:32px; padding:3px 5px; border:2px solid #0284c7; border-radius:3px; background:#fff; color:#111; resize:both; outline:none; box-shadow:0 3px 12px #0003; font-family:Tahoma,sans-serif; }
-        .pdf-object-manager { width:100%; padding:10px; border:1px solid var(--card-border); border-radius:8px; background:var(--box-bg); }
-        .pdf-object-manager button { margin:4px; padding:6px 9px; border:1px solid var(--card-border); border-radius:5px; background:var(--card-bg); color:var(--text-main); cursor:pointer; }
-        .pdf-object-manager button.active { outline:2px solid #0284c7; }
-        .canvas-wrapper canvas { cursor: crosshair; }
-        .paint-toolbar button:disabled { opacity:.45; cursor:not-allowed; }
-        #btn-tool-select.active { background:#0f766e; border-color:#14b8a6; }
 
         /* Live Snippet Split Screen Style */
         .snippet-workspace-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; align-items: start; }
@@ -189,178 +181,6 @@
         .snippet-panel-header { font-weight: bold; font-size: 15px; margin-bottom: 12px; color: var(--primary-color); display: flex; justify-content: space-between; align-items: center; }
         .snippet-canvas-container { border: 1px solid var(--card-border); background: #ffffff; border-radius: 6px; overflow: auto; max-height: 480px; text-align: center; padding: 8px; position: relative; }
         .snippet-item-layer { border: 2px dashed #0284c7; background: rgba(2, 132, 199, 0.1); padding: 6px; margin: 8px 0; border-radius: 4px; cursor: move; }
-    
-
-        /* ================= Mobile / Tablet Responsive Improvements ================= */
-        *, *::before, *::after { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-        body { width: min(1100px, calc(100% - 32px)); }
-
-        /* Prevent long labels, controls and previews from forcing page overflow */
-        .tab-content, .tab-content > *, .snippet-panel, .split-card,
-        .page-container, .paint-toolbar, .box { min-width: 0; }
-        img, canvas, video { max-width: 100%; }
-        input, select, textarea, button { max-width: 100%; }
-        input, select, textarea { font: inherit; }
-        button, .btn-action, .btn-download, .btn-rotate, .btn-del {
-            touch-action: manipulation;
-        }
-
-        /* Tabs wrap onto additional lines; never require horizontal swiping */
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            overflow: visible;
-            gap: 6px;
-            padding-bottom: 8px;
-            min-width: 0;
-        }
-        .tab-btn {
-            flex: 1 1 auto;
-            min-width: 0;
-            max-width: 100%;
-            white-space: normal;
-            overflow-wrap: anywhere;
-            line-height: 1.35;
-        }
-
-        .option-group { min-width: 0; }
-        .option-group select,
-        .option-group input[type="text"],
-        .option-group input[type="number"] {
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        .page-navigator { flex-wrap: wrap; }
-        .page-navigator button { min-height: 42px; }
-        .btn-action, .btn-download, .btn-rotate, .btn-del,
-        .btn-theme-toggle { min-height: 42px; }
-        .split-preview-grid { grid-template-columns: repeat(auto-fill, minmax(min(140px, 42vw), 1fr)); }
-        .snippet-panel-header { flex-wrap: wrap; gap: 8px; }
-        .snippet-canvas-container { width: 100%; }
-        .snippet-canvas-container canvas { height: auto; max-width: 100%; }
-        .canvas-wrapper { width: 100%; -webkit-overflow-scrolling: touch; }
-        .canvas-wrapper canvas { max-width: none; height: auto; }
-        .paint-tool-row { min-width: 0; }
-        .paint-toolbar input, .paint-toolbar select { min-height: 38px; }
-
-        @media (max-width: 850px) {
-            body {
-                width: calc(100% - 24px);
-                margin: 16px auto;
-                padding: 0;
-            }
-            .header-container { align-items: flex-start; margin-bottom: 16px; }
-            .header-container h2 { flex: 1 1 100%; font-size: 21px; line-height: 1.35; }
-            .btn-theme-toggle { align-self: flex-start; }
-            .tab-content { padding: 18px; }
-            .box { padding: 20px 12px; }
-            .snippet-workspace-split { grid-template-columns: minmax(0, 1fr); }
-            .split-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-        }
-
-        @media (max-width: 600px) {
-            body { width: calc(100% - 16px); margin: 10px auto; }
-            .header-container { gap: 10px; }
-            .header-container h2 { font-size: 18px; }
-            .btn-theme-toggle { width: 100%; padding: 10px 12px; }
-            .tabs { margin-bottom: 12px; }
-            .tab-btn { padding: 11px 13px; font-size: 12px; }
-            .tab-content { padding: 12px; border-radius: 0 0 8px 8px; }
-            .box { padding: 18px 10px; }
-            .box strong { display: inline-block; line-height: 1.5; }
-            .box-icon { font-size: 30px; }
-            .option-group {
-                flex-direction: column;
-                align-items: stretch;
-                justify-content: flex-start;
-                gap: 7px;
-            }
-            .option-group label { margin-top: 5px; }
-            .option-group select,
-            .option-group input[type="text"],
-            .option-group input[type="number"],
-            .option-group input[type="color"] {
-                width: 100% !important;
-                min-height: 42px;
-            }
-            .btn-action {
-                width: 100%;
-                margin: 6px 0 0;
-                padding: 11px 12px;
-                white-space: normal;
-                line-height: 1.35;
-            }
-            .btn-download { display: inline-flex; justify-content: center; align-items: center; }
-            .page-navigator { gap: 8px; font-size: 13px; }
-            .page-navigator button { flex: 1 1 38%; padding: 9px 7px; font-size: 12px; }
-            .page-navigator span { flex: 1 1 100%; order: -1; text-align: center; }
-            .crop-workspace { padding: 12px 8px; }
-            .img-container { max-height: 60vh; }
-            .sort-item { gap: 8px; padding: 9px; flex-wrap: wrap; }
-            .sort-item img { height: 48px; max-width: 72px; }
-            .sort-item > * { min-width: 0; }
-            .split-preview-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-                padding: 8px;
-            }
-            .split-page-card { padding: 6px; }
-            .split-page-card canvas { width: 100%; }
-            .split-grid { grid-template-columns: minmax(0, 1fr); }
-            .paint-toolbar { padding: 10px; gap: 8px; }
-            .paint-tool-row { justify-content: flex-start; gap: 6px; }
-            .paint-tool-row label { flex: 0 0 100%; }
-            .paint-toolbar button { min-height: 40px; padding: 8px 9px; }
-            .paint-divider { display: none; }
-            .canvas-wrapper { max-height: 65vh; }
-            .canvas-wrapper canvas { max-width: 100%; height: auto; }
-            .snippet-panel { padding: 10px; }
-            .snippet-panel-header { align-items: stretch; }
-            .snippet-panel-header > span { flex: 1 1 100%; }
-            .snippet-panel-header button { width: 100%; min-height: 42px; }
-            .snippet-canvas-container { max-height: 55vh; padding: 6px; }
-            #src-txt-preview, #target-txt-area, #ocr-text-result { font-size: 16px; }
-            .status { overflow-wrap: anywhere; line-height: 1.5; }
-            .page-container { padding: 10px; }
-            .page-container h3 { font-size: 16px; }
-        }
-
-        /* ================= No horizontal page scrolling ================= */
-        html, body {
-            max-width: 100%;
-            overflow-x: clip;
-        }
-        body, main, section, article, div, form, fieldset {
-            min-width: 0;
-        }
-        img, video, iframe, table, pre, code {
-            max-width: 100%;
-        }
-        p, h1, h2, h3, label, small, strong, span, a {
-            overflow-wrap: anywhere;
-        }
-        .tab-content, .page-container, .snippet-panel, .split-card,
-        .crop-workspace, .paint-toolbar, .box {
-            min-width: 0;
-            max-width: 100%;
-        }
-        .canvas-wrapper {
-            max-width: 100%;
-            overflow: hidden;
-        }
-        .canvas-wrapper canvas {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-        /* iOS Safari: prevent automatic zoom when focusing small form controls */
-        @media (max-width: 600px) {
-            input, select, textarea { font-size: 16px; }
-        }
-
     </style>
 </head>
 <body>
@@ -466,8 +286,8 @@
 
             <div id="split-section" style="margin-top: 20px;" onclick="document.getElementById('split-pdf-input').click()">
                 <span class="box-icon">✂️</span>
-                <strong>คลิกเพื่อเลือกไฟล์ PDF ที่ต้องการจัดการ หรือลากไฟล์มาวางที่นี่</strong>
-                <input type="file" id="split-pdf-input" accept="application/pdf" style="display:none;">
+                <strong>คลิกเพื่อเลือกไฟล์ PDF (เลือกได้หลายไฟล์พร้อมกัน) หรือลากไฟล์มาวางที่นี่</strong>
+                <input type="file" id="split-pdf-input" accept="application/pdf" multiple style="display:none;">
                 
                 <div id="split-options" style="display:none; margin-top: 20px;" onclick="event.stopPropagation()">
                     <div class="option-group">
@@ -479,20 +299,22 @@
                     </div>
 
                     <div id="range-input-container" class="option-group" style="margin-top: 15px;">
-                        <label for="page-range-input">ช่วงหน้าที่เลือก:</label>
-                        <input type="text" id="page-range-input" placeholder="ตัวอย่าง: 1-3, 5" style="width: 220px;" onchange="syncSelectionFromRangeInput()">
+                        <label for="page-range-input">ลำดับที่เลือก (ตามตำแหน่งปัจจุบัน):</label>
+                        <input type="text" id="page-range-input" placeholder="ตัวอย่าง: 1-3, 5" style="width: 250px;" onchange="syncSelectionFromRangeInput()">
                     </div>
 
                     <div style="margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn-rotate" style="background:#10b981;" onclick="document.getElementById('split-pdf-input').click()">➕ เพิ่มไฟล์ PDF อื่นอีก</button>
                         <button type="button" class="btn-rotate" style="background:#007bff;" onclick="selectAllSplitPages(true)">✅ เลือกทั้งหมด</button>
                         <button type="button" class="btn-rotate" style="background:#6c757d;" onclick="selectAllSplitPages(false)">❌ ยกเลิกทั้งหมด</button>
+                        <button type="button" class="btn-rotate" style="background:#dc3545;" onclick="clearAllSplitPages()">🗑️ ล้างหน้าทั้งหมด</button>
                     </div>
-                    <small style="display:block; margin-top:8px; color:#64748b;">💡 คำแนะนำ: คุณสามารถลากสลับการจัดเรียงหน้า preview ด้านล่างได้โดยตรง</small>
+                    <small style="display:block; margin-top:8px; color:#64748b;">💡 คำแนะนำ: เพิ่มได้หลายไฟล์พร้อมกัน ลากสลับหน้าข้ามไฟล์ได้อิสระ หมุนหน้า หรือลบหน้าที่ไม่ต้องการออก แล้วกดบันทึกเป็นไฟล์เดียวได้ทันที</small>
 
                     <div id="split-preview-grid" class="split-preview-grid"></div>
 
                     <div style="margin-top: 20px;">
-                        <button class="btn-action" onclick="processPdfSplit()">✂️ บันทึกการจัดการ / แยกไฟล์ PDF</button>
+                        <button class="btn-action" onclick="processPdfSplit()">✂️ บันทึกการจัดการ / แปลงเป็นไฟล์ PDF</button>
                     </div>
                 </div>
             </div>
@@ -557,30 +379,19 @@
 
     <!-- ================= แท็บ 4: PDF Paint Editor ================= -->
     <div id="pdfeditor" class="tab-content">
-        <div class="box" id="edit-pdf-dropzone">
-            <span class="box-icon">📄</span>
-            <strong>เลือกไฟล์ PDF เพื่อเปิด Full PDF Editor</strong>
-            <div style="margin-top:12px;">
-                <button type="button" class="btn-action" id="btn-browse-edit-pdf">Browse / เลือกไฟล์ PDF</button>
-            </div>
-            <input type="file" id="edit-pdf-input" accept=".pdf,application/pdf"
-                style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" tabindex="-1" aria-label="เลือกไฟล์ PDF">
-            <div style="font-size:12px;margin-top:8px;color:var(--text-main);">หรือ ลากไฟล์ PDF มาวางในกรอบนี้</div>
+        <div class="box" onclick="document.getElementById('edit-pdf-input').click()">
+            <span class="box-icon">🎨</span>
+            <strong>เลือกไฟล์ PDF ที่ต้องการแก้ไขด้วยเครื่องมือ Paint</strong>
+            <input type="file" id="edit-pdf-input" accept="application/pdf" style="display:none;">
         </div>
 
         <div id="edit-status" class="status"></div>
 
         <div id="editor-workspace" class="editor-container" style="display:none;">
             <div class="paint-toolbar">
-                <div class="editor-help">
-                    <strong>วิธีใช้:</strong> เลือก “เลือก/แก้ไข” แล้วคลิกข้อความเดิมเพื่อแทนที่ หรือคลิกวัตถุที่เพิ่มไว้เพื่อย้ายตำแหน่ง
-                    · ใช้ “ข้อความ” เพื่อเพิ่มข้อความใหม่ · เลือกวัตถุแล้วกด Delete เพื่อลบ
-                    <br>หมายเหตุ: การแทนที่ข้อความเดิมเป็นการปิดข้อความเดิมด้วยพื้นหลังสีขาวแล้ววางข้อความใหม่เป็นชั้นแก้ไข ไม่ใช่การแก้ไข text object ต้นฉบับภายใน PDF
-                </div>
                 <div class="paint-tool-row">
                     <label>🛠️ เครื่องมือหลัก:</label>
-                    <button id="btn-tool-select" class="active" onclick="setPaintTool('select')">↖️ เลือก/แก้ไข</button>
-                    <button id="btn-tool-brush" onclick="setPaintTool('brush')">✏️ ดินสอ/แปรง</button>
+                    <button id="btn-tool-brush" class="active" onclick="setPaintTool('brush')">✏️ ดินสอ/แปรง</button>
                     <button id="btn-tool-eraser" onclick="setPaintTool('eraser')">🧹 ยางลบ</button>
                     <button id="btn-tool-text" onclick="setPaintTool('text')">🔤 ข้อความ</button>
                     <button id="btn-tool-mask" onclick="setPaintTool('mask')">⬜ ปิดทับ (Mask)</button>
@@ -632,9 +443,6 @@
 
                     <div class="paint-divider"></div>
 
-                    <button onclick="editSelectedText()" style="background:#0369a1;">แก้ข้อความที่เลือก</button>
-                    <button onclick="duplicateSelectedObject()" style="background:#0f766e;">ทำสำเนาวัตถุ</button>
-                    <button onclick="deleteSelectedObject()" style="background:#b45309;">ลบวัตถุที่เลือก</button>
                     <button onclick="undoPaint()" style="background:#4b5563;">↩️ ย้อนกลับ</button>
                     <button onclick="redoPaint()" style="background:#4b5563;">↪️ ทำซ้ำ</button>
                     <button onclick="clearCurrentPagePaint()" style="background:#dc3545;">🗑️ ล้างหน้านี้</button>
@@ -644,7 +452,6 @@
             <div class="canvas-wrapper" id="canvas-wrapper">
                 <canvas id="editor-canvas"></canvas>
             </div>
-            <div id="pdf-object-manager" class="pdf-object-manager" aria-live="polite"><strong>วัตถุบนหน้านี้</strong><div id="pdf-object-list">ยังไม่มีวัตถุที่เพิ่ม</div></div>
 
             <div class="page-navigator" style="color:var(--text-main);">
                 <button id="btn-edit-prev" onclick="changeEditPage(-1)">◀️ หน้าก่อนหน้า</button>
@@ -791,17 +598,7 @@ function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function createLocalOcrWorker(lang) {
-    const appBase = document.baseURI;
-    return Tesseract.createWorker(lang, 1, {
-        workerPath: new URL('./vendor/tesseract/worker.min.js', appBase).href,
-        corePath: new URL('./vendor/tesseract-core/tesseract-core-simd-lstm.wasm.js', appBase).href,
-        langPath: new URL('./vendor/tesseract/lang-data', appBase).href,
-        gzip: true
-    });
-}
-
-        pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
 
         let createdObjectURLs = [];
 
@@ -854,74 +651,23 @@ function createLocalOcrWorker(lang) {
 
         // Drag and Drop Helper
         document.querySelectorAll('.box').forEach(box => {
-            box.addEventListener('dragenter', (e) => {
-                e.preventDefault();
-                box.classList.add('dragover');
-            });
             box.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
                 box.classList.add('dragover');
             });
-            box.addEventListener('dragleave', (e) => {
-                if (!box.contains(e.relatedTarget)) box.classList.remove('dragover');
-            });
+
+            box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+
             box.addEventListener('drop', (e) => {
                 e.preventDefault();
-                e.stopPropagation();
                 box.classList.remove('dragover');
-                const files = Array.from(e.dataTransfer && e.dataTransfer.files || []);
+                const files = e.dataTransfer.files;
                 const fileInput = box.querySelector('input[type="file"]');
-                if (!files.length || !fileInput) return;
-                const accepted = fileInput.accept;
-                const file = files[0];
-                if (accepted.includes('application/pdf') &&
-                    file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                    const statusId = fileInput.id === 'edit-pdf-input' ? 'edit-status' : null;
-                    if (statusId) document.getElementById(statusId).innerText = 'กรุณาวางไฟล์ PDF เท่านั้น';
-                    return;
-                }
-                try {
-                    const transfer = new DataTransfer();
-                    files.forEach(f => transfer.items.add(f));
-                    fileInput.files = transfer.files;
-                    fileInput.dispatchEvent(new Event('change', { bubbles: true }));
-                } catch (err) {
-                    console.error('Drag and drop failed:', err);
-                    const statusId = fileInput.id === 'edit-pdf-input' ? 'edit-status' : null;
-                    if (statusId) document.getElementById(statusId).innerText = 'รับไฟล์ที่ลากมาไม่สำเร็จ กรุณากดเลือกไฟล์แทน';
+                if (files.length > 0 && fileInput) {
+                    fileInput.files = files;
+                    fileInput.dispatchEvent(new Event('change'));
                 }
             });
-        });
-
-        // Also accept a PDF dropped anywhere in the PDF Editor tab, not only on its dashed box.
-        document.addEventListener('dragover', (e) => {
-            const editorTab = document.getElementById('pdfeditor');
-            if (editorTab && editorTab.classList.contains('active')) {
-                e.preventDefault();
-                if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
-            }
-        });
-        document.addEventListener('drop', (e) => {
-            const editorTab = document.getElementById('pdfeditor');
-            if (!editorTab || !editorTab.classList.contains('active') ||
-                (e.target && e.target.closest && e.target.closest('.box'))) return;
-            e.preventDefault();
-            const files = Array.from(e.dataTransfer && e.dataTransfer.files || []);
-            if (!files.length) return;
-            const file = files.find(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
-            const status = document.getElementById('edit-status');
-            if (!file) { status.innerText = 'กรุณาลากไฟล์ PDF มาวาง'; return; }
-            const input = document.getElementById('edit-pdf-input');
-            try {
-                const transfer = new DataTransfer();
-                transfer.items.add(file);
-                input.files = transfer.files;
-                input.dispatchEvent(new Event('change', { bubbles: true }));
-            } catch (err) {
-                console.error('PDF editor drop failed:', err);
-                status.innerText = 'รับไฟล์ที่ลากมาไม่สำเร็จ กรุณากดเลือกไฟล์แทน';
-            }
         });
 
         // ================= 1. PDF to Image =================
@@ -1195,14 +941,13 @@ function createLocalOcrWorker(lang) {
         }
 
         // ================= 2. Split, Merge & Organizer PDF =================
-        let splitPdfBuffer = null;
-        let splitPdfDocObj = null;
-        let splitPdfTotalPages = 0;
+        let splitSourceDocs = []; // เก็บข้อมูลแต่ละไฟล์ { id, name, buffer }
+        let splitPageItems = [];  // เก็บข้อมูลแต่ละหน้า { uid, docIndex, fileName, pageIndex (0-based), pageNum (1-based), rotation, selected }
         let splitResultsList = [];
         let mergePdfFiles = [];
         let mergeSortable = null;
         let splitSortable = null;
-        let pageRotations = {};
+        let splitUidCounter = 0;
 
         function switchPdfToolMode() {
             const mode = document.getElementById('pdf-tool-mode').value;
@@ -1227,146 +972,210 @@ function createLocalOcrWorker(lang) {
         }
 
         document.getElementById('split-pdf-input').addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
 
             const statusDiv = document.getElementById('split-merge-status');
             const optionsDiv = document.getElementById('split-options');
 
-            statusDiv.innerText = 'กำลังโหลดตัวอย่าง PDF...';
-            optionsDiv.style.display = 'none';
+            statusDiv.innerText = `กำลังโหลดไฟล์ PDF จำนวน ${files.length} ไฟล์...`;
             document.getElementById('split-output').innerHTML = '';
             document.getElementById('btn-split-zip').style.display = 'none';
             splitResultsList = [];
-            pageRotations = {};
 
             try {
-                splitPdfBuffer = await file.arrayBuffer();
-                splitPdfDocObj = await pdfjsLib.getDocument({ data: splitPdfBuffer.slice(0), isEvalSupported: false }).promise;
-                splitPdfTotalPages = splitPdfDocObj.numPages;
-
-                for (let i = 1; i <= splitPdfTotalPages; i++) pageRotations[i] = 0;
-
-                statusDiv.innerText = `โหลดสำเร็จ! ไฟล์นี้มีทั้งหมด ${splitPdfTotalPages} หน้า`;
+                const grid = document.getElementById('split-preview-grid');
                 optionsDiv.style.display = 'block';
 
-                await renderSplitPreviews();
-            } catch (err) {
-                console.error(err);
-                statusDiv.innerText = 'เกิดข้อผิดพลาดในการโหลดไฟล์ PDF';
-            }
-        });
+                let totalNewPages = 0;
+                const loadedDocsInfo = [];
 
-        async function renderSplitPreviews() {
-            const grid = document.getElementById('split-preview-grid');
-            grid.innerHTML = '';
+                for (const file of files) {
+                    const buffer = await file.arrayBuffer();
+                    const pdfJsDoc = await pdfjsLib.getDocument({ data: buffer.slice(0), isEvalSupported: false }).promise;
+                    const docIndex = splitSourceDocs.length;
+                    splitSourceDocs.push({
+                        name: file.name,
+                        buffer: buffer
+                    });                    loadedDocsInfo.push({ docIndex, fileName: file.name, pdfJsDoc });
+                    totalNewPages += pdfJsDoc.numPages;
+                }
 
-            for (let i = 1; i <= splitPdfTotalPages; i++) {
-                showProgress(Math.round((i / splitPdfTotalPages) * 100), `กำลังสร้างรูปตัวอย่าง หน้า ${i}...`);
-                const card = document.createElement('div');
-                card.className = 'split-page-card selected';
-                card.id = `split-card-${i}`;
-                card.setAttribute('data-page-num', i.toString());
+                let processedCount = 0;
+                for (const info of loadedDocsInfo) {
+                    const numPages = info.pdfJsDoc.numPages;
+                    for (let p = 1; p <= numPages; p++) {
+                        processedCount++;
+                        showProgress(Math.round((processedCount / totalNewPages) * 100), `กำลังสร้างตัวอย่าง ${info.fileName} (หน้า ${p}/${numPages})...`);
+                        
+                        const uid = ++splitUidCounter;
+                        const itemObj = {
+                            uid: uid,
+                            docIndex: info.docIndex,
+                            fileName: info.fileName,
+                            pageIndex: p - 1,
+                            pageNum: p,
+                            rotation: 0,
+                            selected: true
+                        };
+                        splitPageItems.push(itemObj);
 
-                const header = document.createElement('div');
-                header.style.display = 'flex';
-                header.style.alignItems = 'center';
-                header.style.justifyContent = 'space-between';
+                        const card = createSplitPageCard(itemObj);
+                        grid.appendChild(card);
 
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.checked = true;
-                cb.id = `split-cb-${i}`;
-                cb.onclick = (e) => e.stopPropagation();
-                cb.onchange = () => {
-                    updateCardStyle(i, cb.checked);
-                    updateRangeInputFromSelection();
-                };
+                        const page = await info.pdfJsDoc.getPage(p);
+                        const viewport = page.getViewport({ scale: 0.3 });
+                        const canvas = card.querySelector('canvas');
+                        canvas.width = viewport.width;
+                        canvas.height = viewport.height;
+                        const ctx = canvas.getContext('2d');
+                        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    }
+                }
 
-                const label = document.createElement('label');
-                label.htmlFor = `split-cb-${i}`;
-                label.style.fontWeight = 'bold';
-                label.style.cursor = 'pointer';
-                label.innerText = `หน้า ${i}`;
+                hideProgress();
 
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'btn-del';
-                delBtn.style.padding = '2px 6px';
-                delBtn.style.fontSize = '11px';
-                delBtn.innerText = '🗑️';
-                delBtn.title = 'ลบหน้านี้ออก';
-                delBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    card.remove();
-                    updateRangeInputFromSelection();
-                };
-
-                const titleGroup = document.createElement('div');
-                titleGroup.style.display = 'flex';
-                titleGroup.style.alignItems = 'center';
-                titleGroup.style.gap = '4px';
-                titleGroup.appendChild(cb);
-                titleGroup.appendChild(label);
-
-                header.appendChild(titleGroup);
-                header.appendChild(delBtn);
-
-                const canvas = document.createElement('canvas');
-
-                const rotateBtn = document.createElement('button');
-                rotateBtn.type = 'button';
-                rotateBtn.className = 'btn-rotate';
-                rotateBtn.style.padding = '2px 8px';
-                rotateBtn.style.fontSize = '11px';
-                rotateBtn.style.marginTop = '4px';
-                rotateBtn.innerHTML = `🔄 หมุน (<span id="rot-deg-${i}">0</span>°)`;
-                rotateBtn.onclick = (e) => rotateSplitPage(e, i);
-
-                card.appendChild(header);
-                card.appendChild(canvas);
-                card.appendChild(rotateBtn);
-
-                card.onclick = (e) => {
-                    if (e.target !== cb && e.target !== label && e.target !== rotateBtn && !rotateBtn.contains(e.target)) {
-                        cb.checked = !cb.checked;
-                        updateCardStyle(i, cb.checked);
+                if (splitSortable) splitSortable.destroy();
+                splitSortable = new Sortable(grid, {
+                    animation: 150,
+                    onEnd: () => {
+                        refreshCardOrderBadges();
                         updateRangeInputFromSelection();
                     }
-                };
+                });
 
-                grid.appendChild(card);
-
-                const page = await splitPdfDocObj.getPage(i);
-                const viewport = page.getViewport({ scale: 0.3 });
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-                const ctx = canvas.getContext('2d');
-                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                refreshCardOrderBadges();
+                updateRangeInputFromSelection();
+                statusDiv.innerText = `โหลดสำเร็จ! รวมทั้งหมด ${splitSourceDocs.length} ไฟล์ (${splitPageItems.length} หน้า) — ลากสลับหน้าข้ามไฟล์ได้ทันที`;
+            } catch (err) {
+                console.error(err);
+                hideProgress();
+                statusDiv.innerText = 'เกิดข้อผิดพลาดในการโหลดไฟล์ PDF';
             }
+            e.target.value = '';
+        });
 
-            hideProgress();
+        function createSplitPageCard(item) {
+            const uid = item.uid;
+            const card = document.createElement('div');
+            card.className = 'split-page-card selected';
+            card.id = `split-card-${uid}`;
+            card.setAttribute('data-uid', uid.toString());
 
-            if (splitSortable) splitSortable.destroy();
-            splitSortable = new Sortable(grid, {
-                animation: 150,
-                onEnd: () => updateRangeInputFromSelection()
+            const header = document.createElement('div');
+            header.style.display = 'flex';
+            header.style.alignItems = 'center';
+            header.style.justifyContent = 'space-between';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = true;
+            cb.id = `split-cb-${uid}`;
+            cb.onclick = (e) => e.stopPropagation();
+            cb.onchange = () => {
+                item.selected = cb.checked;
+                updateCardStyle(uid, cb.checked);
+                updateRangeInputFromSelection();
+            };
+
+            const label = document.createElement('label');
+            label.htmlFor = `split-cb-${uid}`;
+            label.style.fontWeight = 'bold';
+            label.style.cursor = 'pointer';
+            label.style.fontSize = '12px';
+            label.innerHTML = `<span class="order-badge" style="color:var(--primary-color);">#1</span> (หน้า ${item.pageNum})`;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-del';
+            delBtn.style.padding = '2px 6px';
+            delBtn.style.fontSize = '11px';
+            delBtn.innerText = '🗑️';
+            delBtn.title = 'ลบหน้านี้ออก';
+            delBtn.onclick = (e) => {
+                e.stopPropagation();
+                splitPageItems = splitPageItems.filter(x => x.uid !== uid);
+                card.remove();
+                refreshCardOrderBadges();
+                updateRangeInputFromSelection();
+                document.getElementById('split-merge-status').innerText = `เหลือทั้งหมด ${splitPageItems.length} หน้า`;
+            };
+
+            const titleGroup = document.createElement('div');
+            titleGroup.style.display = 'flex';
+            titleGroup.style.alignItems = 'center';
+            titleGroup.style.gap = '4px';
+            titleGroup.appendChild(cb);
+            titleGroup.appendChild(label);
+
+            header.appendChild(titleGroup);
+            header.appendChild(delBtn);
+
+            const fileBadge = document.createElement('div');
+            fileBadge.style.cssText = 'font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; background: rgba(148, 163, 184, 0.15); padding: 2px 5px; border-radius: 4px;';
+            fileBadge.title = `${item.fileName} - หน้า ${item.pageNum}`;
+            fileBadge.innerText = `📄 ${item.fileName}`;
+
+            const canvas = document.createElement('canvas');
+
+            const rotateBtn = document.createElement('button');
+            rotateBtn.type = 'button';
+            rotateBtn.className = 'btn-rotate';
+            rotateBtn.style.padding = '2px 8px';
+            rotateBtn.style.fontSize = '11px';
+            rotateBtn.style.marginTop = '4px';
+            rotateBtn.innerHTML = `🔄 หมุน (<span id="rot-deg-${uid}">0</span>°)`;
+            rotateBtn.onclick = (e) => rotateSplitPage(e, uid);
+
+            card.appendChild(header);
+            card.appendChild(fileBadge);
+            card.appendChild(canvas);
+            card.appendChild(rotateBtn);
+
+            card.onclick = (e) => {
+                if (e.target !== cb && e.target !== label && e.target !== rotateBtn && !rotateBtn.contains(e.target)) {
+                    cb.checked = !cb.checked;
+                    item.selected = cb.checked;
+                    updateCardStyle(uid, cb.checked);
+                    updateRangeInputFromSelection();
+                }
+            };
+
+            return card;
+        }
+
+        function refreshCardOrderBadges() {
+            const cards = document.querySelectorAll('#split-preview-grid .split-page-card');
+            cards.forEach((card, idx) => {
+                const badge = card.querySelector('.order-badge');
+                if (badge) badge.innerText = `#${idx + 1}`;
             });
-
-            updateRangeInputFromSelection();
         }
 
-        function rotateSplitPage(e, pageNum) {
+        function clearAllSplitPages() {
+            splitSourceDocs = [];
+            splitPageItems = [];
+            splitResultsList = [];
+            document.getElementById('split-preview-grid').innerHTML = '';
+            document.getElementById('split-options').style.display = 'none';
+            document.getElementById('split-output').innerHTML = '';
+            document.getElementById('btn-split-zip').style.display = 'none';
+            document.getElementById('split-merge-status').innerText = 'ล้างรายการหน้าทั้งหมดเรียบร้อยแล้ว';
+        }
+
+        function rotateSplitPage(e, uid) {
             e.stopPropagation();
-            pageRotations[pageNum] = (pageRotations[pageNum] + 90) % 360;
-            const degSpan = document.getElementById(`rot-deg-${pageNum}`);
-            if (degSpan) degSpan.innerText = pageRotations[pageNum];
-            const canvas = document.querySelector(`#split-card-${pageNum} canvas`);
-            if (canvas) canvas.style.transform = `rotate(${pageRotations[pageNum]}deg)`;
+            const item = splitPageItems.find(x => x.uid === uid);
+            if (!item) return;
+            item.rotation = (item.rotation + 90) % 360;
+            const degSpan = document.getElementById(`rot-deg-${uid}`);
+            if (degSpan) degSpan.innerText = item.rotation;
+            const canvas = document.querySelector(`#split-card-${uid} canvas`);
+            if (canvas) canvas.style.transform = `rotate(${item.rotation}deg)`;
         }
 
-        function updateCardStyle(pageNum, isSelected) {
-            const card = document.getElementById(`split-card-${pageNum}`);
+        function updateCardStyle(uid, isSelected) {
+            const card = document.getElementById(`split-card-${uid}`);
             if (card) {
                 if (isSelected) card.classList.add('selected');
                 else card.classList.remove('selected');
@@ -1376,121 +1185,159 @@ function createLocalOcrWorker(lang) {
         function selectAllSplitPages(select) {
             const cards = document.querySelectorAll('#split-preview-grid .split-page-card');
             cards.forEach(card => {
-                const pageNum = card.getAttribute('data-page-num');
-                const cb = document.getElementById(`split-cb-${pageNum}`);
-                if (cb) {
+                const uid = parseInt(card.getAttribute('data-uid'));
+                const item = splitPageItems.find(x => x.uid === uid);
+                const cb = document.getElementById(`split-cb-${uid}`);
+                if (cb && item) {
                     cb.checked = select;
-                    updateCardStyle(pageNum, select);
+                    item.selected = select;
+                    updateCardStyle(uid, select);
                 }
             });
             updateRangeInputFromSelection();
         }
 
-        function getSelectedOrderedPages() {
-            const selected = [];
+        function getOrderedSplitItems(onlySelected = true) {
+            const result = [];
             const cards = document.querySelectorAll('#split-preview-grid .split-page-card');
-            cards.forEach(card => {
-                const pageNum = parseInt(card.getAttribute('data-page-num'));
-                const cb = document.getElementById(`split-cb-${pageNum}`);
-                if (cb && cb.checked) {
-                    selected.push(pageNum);
+            cards.forEach((card, idx) => {
+                const uid = parseInt(card.getAttribute('data-uid'));
+                const item = splitPageItems.find(x => x.uid === uid);
+                if (item && (!onlySelected || item.selected)) {
+                    result.push({ ...item, currentPosition: idx + 1 });
                 }
             });
-            return selected;
+            return result;
         }
 
         function updateRangeInputFromSelection() {
-            const selected = getSelectedOrderedPages();
-            document.getElementById('page-range-input').value = selected.join(', ');
+            const selectedItems = getOrderedSplitItems(true);
+            document.getElementById('page-range-input').value = selectedItems.map(i => i.currentPosition).join(', ');
         }
 
         function syncSelectionFromRangeInput() {
             const inputStr = document.getElementById('page-range-input').value;
-            const parts = inputStr.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
-            const pageSet = new Set(parts);
+            const selectedPositions = new Set();
+
+            inputStr.split(',').forEach(part => {
+                const trimmed = part.trim();
+                if (!trimmed) return;
+                if (trimmed.includes('-')) {
+                    const [startStr, endStr] = trimmed.split('-');
+                    const start = parseInt(startStr.trim());
+                    const end = parseInt(endStr.trim());
+                    if (!isNaN(start) && !isNaN(end)) {
+                        const min = Math.min(start, end);
+                        const max = Math.max(start, end);
+                        for (let n = min; n <= max; n++) selectedPositions.add(n);
+                    }
+                } else {
+                    const num = parseInt(trimmed);
+                    if (!isNaN(num)) selectedPositions.add(num);
+                }
+            });
 
             const cards = document.querySelectorAll('#split-preview-grid .split-page-card');
-            cards.forEach(card => {
-                const pageNum = parseInt(card.getAttribute('data-page-num'));
-                const cb = document.getElementById(`split-cb-${pageNum}`);
-                if (cb) {
-                    const isChecked = pageSet.has(pageNum);
+            cards.forEach((card, idx) => {
+                const pos = idx + 1;
+                const uid = parseInt(card.getAttribute('data-uid'));
+                const item = splitPageItems.find(x => x.uid === uid);
+                const cb = document.getElementById(`split-cb-${uid}`);
+                if (cb && item) {
+                    const isChecked = selectedPositions.has(pos);
                     cb.checked = isChecked;
-                    updateCardStyle(pageNum, isChecked);
+                    item.selected = isChecked;
+                    updateCardStyle(uid, isChecked);
                 }
             });
         }
 
         async function processPdfSplit() {
-            if (!splitPdfBuffer) return;
+            if (splitSourceDocs.length === 0 || splitPageItems.length === 0) return;
             const statusDiv = document.getElementById('split-merge-status');
             const outputDiv = document.getElementById('split-output');
             const splitType = document.getElementById('split-type').value;
 
-            statusDiv.innerText = 'กำลังประมวลผลการจัดเรียง/แยกไฟล์ PDF...';
+            statusDiv.innerText = 'กำลังประมวลผลการจัดเรียง/รวม/แยกไฟล์ PDF...';
             outputDiv.innerHTML = '';
+            document.getElementById('btn-split-zip').style.display = 'none';
             splitResultsList = [];
 
             try {
-                const srcDoc = await PDFLib.PDFDocument.load(splitPdfBuffer);
-                const pagesToExtract = getSelectedOrderedPages();
+                const orderedSelectedItems = getOrderedSplitItems(true);
 
-                if (pagesToExtract.length === 0) {
+                if (orderedSelectedItems.length === 0) {
                     statusDiv.innerText = 'กรุณาเลือกอย่างน้อย 1 หน้าเพื่อทำการบันทึก';
                     return;
                 }
 
+                // โหลดเอกสารต้นทางทั้งหมดที่ถูกใช้งานด้วย PDF-Lib
+                const loadedPdfLibDocs = {};
+                for (const item of orderedSelectedItems) {
+                    if (!loadedPdfLibDocs[item.docIndex]) {
+                        loadedPdfLibDocs[item.docIndex] = await PDFLib.PDFDocument.load(splitSourceDocs[item.docIndex].buffer);
+                    }
+                }
+
                 if (splitType === 'range') {
                     const newDoc = await PDFLib.PDFDocument.create();
-                    const copiedPages = await newDoc.copyPages(srcDoc, pagesToExtract.map(p => p - 1));
-                    copiedPages.forEach((page, idx) => {
-                        const pageNum = pagesToExtract[idx];
-                        if (pageRotations[pageNum]) {
-                            const currentRot = page.getRotation().angle;
-                            page.setRotation(PDFLib.degrees((currentRot + pageRotations[pageNum]) % 360));
+
+                    for (let idx = 0; idx < orderedSelectedItems.length; idx++) {
+                        showProgress(Math.round(((idx + 1) / orderedSelectedItems.length) * 100), `กำลังรวมและจัดเรียงหน้า ${idx + 1} / ${orderedSelectedItems.length}...`);
+                        const item = orderedSelectedItems[idx];
+                        const srcDoc = loadedPdfLibDocs[item.docIndex];
+                        const [copiedPage] = await newDoc.copyPages(srcDoc, [item.pageIndex]);
+
+                        if (item.rotation) {
+                            const currentRot = copiedPage.getRotation().angle;
+                            copiedPage.setRotation(PDFLib.degrees((currentRot + item.rotation) % 360));
                         }
-                        newDoc.addPage(page);
-                    });
+                        newDoc.addPage(copiedPage);
+                    }
 
                     const pdfBytes = await newDoc.save();
                     const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                     const url = createCleanObjectURL(blob);
-                    const fileName = `organized_document.pdf`;
+                    const fileName = `organized_merged_document.pdf`;
 
                     splitResultsList.push({ name: fileName, blob: blob });
 
                     outputDiv.innerHTML = `
                         <div class="page-container">
-                            <h3>จัดเรียงและบันทึกช่วงหน้าที่เลือกเรียบร้อย (${pagesToExtract.length} หน้า)</h3>
-                            <a href="${url}" download="${fileName}" class="btn-download">⬇️ ดาวน์โหลด PDF ใหม่</a>
+                            <h3>จัดเรียงและแปลงเป็นไฟล์ PDF เดียวเรียบร้อย (${orderedSelectedItems.length} หน้า)</h3>
+                            <a href="${url}" download="${fileName}" class="btn-download">⬇️ ดาวน์โหลดไฟล์ PDF ใหม่</a>
                         </div>
                     `;
                 } else {
                     const grid = document.createElement('div');
                     grid.className = 'split-grid';
 
-                    for (let pageNum of pagesToExtract) {
-                        const i = pageNum - 1;
+                    for (let idx = 0; idx < orderedSelectedItems.length; idx++) {
+                        showProgress(Math.round(((idx + 1) / orderedSelectedItems.length) * 100), `กำลังแยกไฟล์หน้าที่ ${idx + 1} / ${orderedSelectedItems.length}...`);
+                        const item = orderedSelectedItems[idx];
+                        const srcDoc = loadedPdfLibDocs[item.docIndex];
                         const newDoc = await PDFLib.PDFDocument.create();
-                        const [copiedPage] = await newDoc.copyPages(srcDoc, [i]);
+                        const [copiedPage] = await newDoc.copyPages(srcDoc, [item.pageIndex]);
                         
-                        if (pageRotations[pageNum]) {
+                        if (item.rotation) {
                             const currentRot = copiedPage.getRotation().angle;
-                            copiedPage.setRotation(PDFLib.degrees((currentRot + pageRotations[pageNum]) % 360));
+                            copiedPage.setRotation(PDFLib.degrees((currentRot + item.rotation) % 360));
                         }
                         newDoc.addPage(copiedPage);
 
                         const pdfBytes = await newDoc.save();
                         const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                         const url = createCleanObjectURL(blob);
-                        const fileName = `page_${pageNum}.pdf`;
+                        const baseName = item.fileName.replace(/\.pdf$/i, '');
+                        const fileName = `${String(idx + 1).padStart(2, '0')}_${baseName}_p${item.pageNum}.pdf`;
 
                         splitResultsList.push({ name: fileName, blob: blob });
 
                         const card = document.createElement('div');
                         card.className = 'split-card';
                         card.innerHTML = `
-                            <strong>หน้า ${pageNum}</strong><br>
+                            <strong>ลำดับ #${idx + 1}</strong><br>
+                            <small style="color:#64748b; display:block; margin-top:2px;">${escapeHtml(item.fileName)} (หน้า ${item.pageNum})</small>
                             <a href="${url}" download="${fileName}" class="btn-download" style="margin-top:10px;">⬇️ ดาวน์โหลด</a>
                         `;
                         grid.appendChild(card);
@@ -1499,9 +1346,11 @@ function createLocalOcrWorker(lang) {
                     document.getElementById('btn-split-zip').style.display = 'inline-block';
                 }
 
+                hideProgress();
                 statusDiv.innerText = 'ประมวลผล PDF สำเร็จ!';
             } catch (err) {
                 console.error(err);
+                hideProgress();
                 statusDiv.innerText = 'เกิดข้อผิดพลาดในการจัดเรียงไฟล์ PDF';
             }
         }
@@ -1776,12 +1625,7 @@ function createLocalOcrWorker(lang) {
         let editPdfBuffer = null;
         let editCurrentPage = 1;
         let editTotalPages = 0;
-        let currentPaintTool = 'select';
-        let pageTextHitBoxes = {};
-        let selectedShapeIndex = -1;
-        let dragShapeIndex = -1;
-        let dragStartPos = null;
-        let dragOriginalShape = null;
+        let currentPaintTool = 'brush';
 
         let pageShapes = {};
         let pageRedoStack = {};
@@ -1791,18 +1635,7 @@ function createLocalOcrWorker(lang) {
         let startX = 0, startY = 0;
         let currentPath = [];
 
-        // Use a dedicated, visible button for the native file picker.
-        const editPdfInput = document.getElementById('edit-pdf-input');
-        const editPdfBrowseButton = document.getElementById('btn-browse-edit-pdf');
-        if (editPdfBrowseButton && editPdfInput) {
-            editPdfBrowseButton.addEventListener('click', (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                editPdfInput.click();
-            });
-        }
-
-                document.getElementById('edit-pdf-input').addEventListener('change', async function(e) {
+        document.getElementById('edit-pdf-input').addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
@@ -1817,23 +1650,18 @@ function createLocalOcrWorker(lang) {
                 pageShapes = {};
                 pageRedoStack = {};
                 rawPageCanvases = {};
-                pageTextHitBoxes = {};
-                selectedShapeIndex = -1;
 
                 for (let i = 1; i <= editTotalPages; i++) {
                     pageShapes[i] = [];
                     pageRedoStack[i] = [];
-                    pageTextHitBoxes[i] = [];
                 }
 
                 document.getElementById('editor-workspace').style.display = 'flex';
                 status.innerText = `โหลดสำเร็จ! รวมทั้งหมด ${editTotalPages} หน้า`;
                 await renderEditPage(editCurrentPage);
             } catch (err) {
-                console.error('PDF editor failed to open file:', err);
-                const detail = err && err.message ? err.message : String(err);
-                status.innerText = 'เปิดไฟล์ PDF ไม่สำเร็จ: ' + detail;
-                document.getElementById('editor-workspace').style.display = 'none';
+                console.error(err);
+                status.innerText = 'เกิดข้อผิดพลาดในการเปิดไฟล์ PDF';
             }
         });
 
@@ -1849,34 +1677,6 @@ function createLocalOcrWorker(lang) {
             canvas.height = viewport.height;
 
             await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-            // Text extraction is optional: some scanned, encrypted, or malformed PDFs
-            // can render successfully even when their text layer cannot be decoded.
-            // Never block opening the document just because text hitboxes fail.
-            pageTextHitBoxes[pageNum] = [];
-            try {
-                const textContent = await page.getTextContent();
-                pageTextHitBoxes[pageNum] = textContent.items
-                    .filter(item => item.str && item.str.trim() && item.transform)
-                    .map(item => {
-                        const tx = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
-                        const h = Math.max(10, Math.abs(item.height || item.transform[3] || 10) * viewport.scale);
-                        const w = Math.max(8, (item.width || item.str.length * 5) * viewport.scale);
-                        return {
-                            text: item.str,
-                            x: tx[0],
-                            y: tx[1] - h,
-                            w,
-                            h,
-                            fontSize: Math.max(8, Math.abs(item.transform[3] || h / viewport.scale) * viewport.scale),
-                            fontFamily: 'Tahoma'
-                        };
-                    });
-            } catch (textError) {
-                console.warn('PDF opened, but text selection is unavailable on this page:', textError);
-                document.getElementById('edit-status').innerText =
-                    'เปิด PDF ได้แล้ว แต่ไม่สามารถอ่านข้อความในหน้านี้ได้ (ยังเพิ่มข้อความ/รูป/วาดทับได้)';
-            }
 
             const bgCanvas = document.createElement('canvas');
             bgCanvas.width = viewport.width;
@@ -1900,10 +1700,7 @@ function createLocalOcrWorker(lang) {
             if (activeBtn) activeBtn.classList.add('active');
 
             const textProps = document.getElementById('text-properties');
-            textProps.style.display = (tool === 'text' || tool === 'select') ? 'flex' : 'none';
-            editorCanvas.style.cursor = tool === 'select' ? 'default' : (tool === 'text' ? 'text' : 'crosshair');
-            selectedShapeIndex = -1;
-            redrawPaintCanvas();
+            textProps.style.display = (tool === 'text') ? 'flex' : 'none';
         }
 
         const editorCanvas = document.getElementById('editor-canvas');
@@ -1923,104 +1720,18 @@ function createLocalOcrWorker(lang) {
             return { x: (touch.clientX - rect.left) * scaleX, y: (touch.clientY - rect.top) * scaleY };
         }
 
-        function hitTestShape(shape, x, y) {
-            const pad = 10;
-            if (shape.type === 'text') {
-                const ctx = editorCanvas.getContext('2d');
-                ctx.font = `bold ${shape.fontSize}px '${shape.fontFamily || 'Tahoma'}', sans-serif`;
-                const w = ctx.measureText(shape.text || '').width;
-                return x >= shape.x - pad && x <= shape.x + w + pad && y >= shape.y - shape.fontSize - pad && y <= shape.y + pad;
-            }
-            if (shape.type === 'image') return x >= shape.x - pad && x <= shape.x + shape.w + pad && y >= shape.y - pad && y <= shape.y + shape.h + pad;
-            if (shape.path && shape.path.length) {
-                const xs = shape.path.map(p => p.x), ys = shape.path.map(p => p.y);
-                return x >= Math.min(...xs)-pad && x <= Math.max(...xs)+pad && y >= Math.min(...ys)-pad && y <= Math.max(...ys)+pad;
-            }
-            if (shape.x1 !== undefined) return x >= Math.min(shape.x1,shape.x2)-pad && x <= Math.max(shape.x1,shape.x2)+pad && y >= Math.min(shape.y1,shape.y2)-pad && y <= Math.max(shape.y1,shape.y2)+pad;
-            return false;
-        }
-
-        function moveShape(shape, dx, dy) {
-            if (shape.x !== undefined) shape.x += dx;
-            if (shape.y !== undefined) shape.y += dy;
-            if (shape.x1 !== undefined) { shape.x1 += dx; shape.x2 += dx; shape.y1 += dy; shape.y2 += dy; }
-            if (shape.path) shape.path = shape.path.map(p => ({x:p.x+dx,y:p.y+dy}));
-        }
-
-        function replaceExistingPdfText(hit) {
-            const replacement = hit.text;
-            if (replacement === null) return;
-            const mask = {type:'mask', x1:hit.x-2, y1:hit.y-2, x2:hit.x+hit.w+2, y2:hit.y+hit.h+2, color:'#ffffff', strokeWidth:1};
-            const text = {
-                type:'text', x:hit.x, y:hit.y+hit.h*0.88, text:replacement,
-                color:document.getElementById('paint-color').value === '#ff0000' ? '#111111' : document.getElementById('paint-color').value,
-                fontSize:hit.fontSize, fontFamily:document.getElementById('paint-font-family').value || hit.fontFamily
-            };
-            pageShapes[editCurrentPage].push(mask, text);
-            pageRedoStack[editCurrentPage] = [];
-            selectedShapeIndex = pageShapes[editCurrentPage].length - 1;
-            redrawPaintCanvas();
-            editSelectedText();
-            document.getElementById('edit-status').innerText = 'เลือกข้อความเดิมแล้ว: แก้ไขในช่องข้อความบนหน้าเอกสารได้ทันที';
-        }
-
-        // Double-click an existing overlay text object to edit it in place.
-        editorCanvas.addEventListener('dblclick', (e) => {
-            if (!editPdfDoc || currentPaintTool !== 'select') return;
-            const pos = getCanvasMousePos(e);
-            const shapes = pageShapes[editCurrentPage] || [];
-            for (let i = shapes.length - 1; i >= 0; i--) {
-                if (shapes[i].type === 'text' && hitTestShape(shapes[i], pos.x, pos.y)) {
-                    selectedShapeIndex = i; redrawPaintCanvas(); editSelectedText(); return;
-                }
-            }
-        });
-
         // Mouse Handlers
         editorCanvas.addEventListener('mousedown', (e) => {
             if (!editPdfDoc) return;
+            isDrawing = true;
             const pos = getCanvasMousePos(e);
             startX = pos.x; startY = pos.y;
-
-            if (currentPaintTool === 'select') {
-                const shapes = pageShapes[editCurrentPage] || [];
-                let found = -1;
-                for (let i = shapes.length - 1; i >= 0; i--) {
-                    if (hitTestShape(shapes[i], pos.x, pos.y)) { found = i; break; }
-                }
-                if (found >= 0) {
-                    selectedShapeIndex = found;
-                    dragShapeIndex = found;
-                    dragStartPos = pos;
-                    dragOriginalShape = JSON.parse(JSON.stringify({...shapes[found], img:undefined}));
-                    redrawPaintCanvas();
-                    return;
-                }
-                selectedShapeIndex = -1;
-                const textHits = (pageTextHitBoxes[editCurrentPage] || []).filter(t =>
-                    pos.x >= t.x-3 && pos.x <= t.x+t.w+3 && pos.y >= t.y-3 && pos.y <= t.y+t.h+3
-                );
-                if (textHits.length) {
-                    const hit = textHits.sort((a,b) => (a.w*a.h)-(b.w*b.h))[0];
-                    replaceExistingPdfText(hit);
-                } else redrawPaintCanvas();
-                return;
-            }
-
-            isDrawing = true;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') currentPath = [{ x: startX, y: startY }];
         });
 
         editorCanvas.addEventListener('mousemove', (e) => {
-            const pos = getCanvasMousePos(e);
-            if (dragShapeIndex >= 0 && currentPaintTool === 'select' && dragStartPos) {
-                const shape = pageShapes[editCurrentPage][dragShapeIndex];
-                moveShape(shape, pos.x - dragStartPos.x, pos.y - dragStartPos.y);
-                dragStartPos = pos;
-                redrawPaintCanvas();
-                return;
-            }
             if (!isDrawing) return;
+            const pos = getCanvasMousePos(e);
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') {
                 currentPath.push({ x: pos.x, y: pos.y });
                 redrawPaintCanvas();
@@ -2040,67 +1751,25 @@ function createLocalOcrWorker(lang) {
         });
 
         editorCanvas.addEventListener('mouseup', (e) => {
-            if (dragShapeIndex >= 0) {
-                dragShapeIndex = -1;
-                dragStartPos = null;
-                pageRedoStack[editCurrentPage] = [];
-                return;
-            }
             if (!isDrawing) return;
             isDrawing = false;
             saveShapeFromPos(getCanvasMousePos(e));
-        });
-        window.addEventListener('keydown', (e) => {
-            if ((e.key === 'Delete' || e.key === 'Backspace') &&
-                document.activeElement === document.body && selectedShapeIndex >= 0) {
-                e.preventDefault();
-                deleteSelectedObject();
-            }
         });
 
         // Touch Handlers
         editorCanvas.addEventListener('touchstart', (e) => {
             if (!editPdfDoc) return;
             e.preventDefault();
+            isDrawing = true;
             const pos = getCanvasTouchPos(e);
             startX = pos.x; startY = pos.y;
-            if (currentPaintTool === 'select') {
-                const shapes = pageShapes[editCurrentPage] || [];
-                let found = -1;
-                for (let i = shapes.length - 1; i >= 0; i--) {
-                    if (hitTestShape(shapes[i], pos.x, pos.y)) { found = i; break; }
-                }
-                if (found >= 0) {
-                    selectedShapeIndex = found;
-                    dragShapeIndex = found;
-                    dragStartPos = pos;
-                    redrawPaintCanvas();
-                } else {
-                    selectedShapeIndex = -1;
-                    const hit = (pageTextHitBoxes[editCurrentPage] || []).find(t =>
-                        pos.x >= t.x-3 && pos.x <= t.x+t.w+3 && pos.y >= t.y-3 && pos.y <= t.y+t.h+3
-                    );
-                    if (hit) replaceExistingPdfText(hit);
-                    else redrawPaintCanvas();
-                }
-                return;
-            }
-            isDrawing = true;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') currentPath = [{ x: startX, y: startY }];
         }, { passive: false });
 
         editorCanvas.addEventListener('touchmove', (e) => {
-            if (!isDrawing && dragShapeIndex < 0) return;
+            if (!isDrawing) return;
             e.preventDefault();
             const pos = getCanvasTouchPos(e);
-            if (dragShapeIndex >= 0 && currentPaintTool === 'select' && dragStartPos) {
-                const shape = pageShapes[editCurrentPage][dragShapeIndex];
-                moveShape(shape, pos.x - dragStartPos.x, pos.y - dragStartPos.y);
-                dragStartPos = pos;
-                redrawPaintCanvas();
-                return;
-            }
-            if (!isDrawing) return;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') {
                 currentPath.push({ x: pos.x, y: pos.y });
                 redrawPaintCanvas();
@@ -2120,14 +1789,8 @@ function createLocalOcrWorker(lang) {
         }, { passive: false });
 
         editorCanvas.addEventListener('touchend', (e) => {
-            if (!isDrawing && dragShapeIndex < 0) return;
+            if (!isDrawing) return;
             e.preventDefault();
-            if (dragShapeIndex >= 0) {
-                dragShapeIndex = -1;
-                dragStartPos = null;
-                pageRedoStack[editCurrentPage] = [];
-                return;
-            }
             isDrawing = false;
             saveShapeFromPos(getCanvasTouchPos(e));
         }, { passive: false });
@@ -2191,7 +1854,7 @@ function createLocalOcrWorker(lang) {
                 } else {
                     status.innerText = 'ไม่พบ Text Layer - กำลังใช้ OCR วิเคราะห์ข้อความจากภาพ...';
                     const canvas = document.getElementById('editor-canvas');
-                    const worker = await createLocalOcrWorker('tha+eng');
+                    const worker = await Tesseract.createWorker('tha+eng');
                     const ocrRes = await worker.recognize(canvas);
                     await worker.terminate();
 
@@ -2291,103 +1954,6 @@ function createLocalOcrWorker(lang) {
             ctx.restore();
         }
 
-        // Inline text editing: edits the overlay object without using a blocking prompt.
-        let activeInlineEditor = null;
-        function editSelectedText() {
-            const shape = (pageShapes[editCurrentPage] || [])[selectedShapeIndex];
-            if (!shape || shape.type !== 'text') {
-                document.getElementById('edit-status').innerText = 'เลือกวัตถุข้อความก่อนจึงจะแก้ไขได้';
-                return;
-            }
-            closeInlineTextEditor(false);
-            const wrapper = document.getElementById('canvas-wrapper');
-            const rect = editorCanvas.getBoundingClientRect();
-            const wrapRect = wrapper.getBoundingClientRect();
-            const scaleX = rect.width / editorCanvas.width;
-            const scaleY = rect.height / editorCanvas.height;
-            const editor = document.createElement('textarea');
-            editor.className = 'inline-pdf-text-editor';
-            editor.value = shape.text || '';
-            editor.rows = Math.max(1, (shape.text || '').split('\\n').length);
-            editor.style.left = (editorCanvas.offsetLeft + shape.x * scaleX) + 'px';
-            editor.style.top = (editorCanvas.offsetTop + (shape.y - shape.fontSize) * scaleY) + 'px';
-            editor.style.width = Math.max(120, Math.min(480, (editorCanvas.width - shape.x) * scaleX)) + 'px';
-            editor.style.height = Math.max(38, shape.fontSize * scaleY * 1.8) + 'px';
-            editor.style.fontSize = Math.max(10, shape.fontSize * scaleY) + 'px';
-            editor.style.fontFamily = shape.fontFamily || 'Tahoma';
-            wrapper.appendChild(editor);
-            activeInlineEditor = {element:editor, index:selectedShapeIndex, original:shape.text || ''};
-            editor.focus();
-            editor.select();
-            editor.addEventListener('keydown', ev => {
-                if (ev.key === 'Escape') { ev.preventDefault(); closeInlineTextEditor(false); }
-                if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); closeInlineTextEditor(true); }
-            });
-            editor.addEventListener('blur', () => {
-                if (activeInlineEditor && activeInlineEditor.element === editor) closeInlineTextEditor(true);
-            });
-            document.getElementById('edit-status').innerText = 'แก้ข้อความได้ทันที · Ctrl/⌘ + Enter เพื่อบันทึก · Esc เพื่อยกเลิก';
-        }
-
-        function closeInlineTextEditor(save) {
-            if (!activeInlineEditor) return;
-            const current = activeInlineEditor;
-            activeInlineEditor = null;
-            const value = current.element.value;
-            current.element.remove();
-            if (save && pageShapes[editCurrentPage] && pageShapes[editCurrentPage][current.index] &&
-                pageShapes[editCurrentPage][current.index].type === 'text' && value !== current.original) {
-                pageShapes[editCurrentPage][current.index].text = value;
-                pageRedoStack[editCurrentPage] = [];
-            }
-            redrawPaintCanvas();
-        }
-
-        function duplicateSelectedObject() {
-            const shapes = pageShapes[editCurrentPage] || [];
-            if (selectedShapeIndex < 0 || !shapes[selectedShapeIndex]) {
-                document.getElementById('edit-status').innerText = 'เลือกวัตถุที่ต้องการทำสำเนาก่อน';
-                return;
-            }
-            const source = shapes[selectedShapeIndex];
-            const copy = {...source, x:source.x, y:source.y};
-            if (source.path) copy.path = source.path.map(p => ({x:p.x+18,y:p.y+18}));
-            if (source.x !== undefined) { copy.x = source.x + 18; copy.y = source.y + 18; }
-            if (source.x1 !== undefined) { copy.x1 += 18; copy.x2 += 18; copy.y1 += 18; copy.y2 += 18; }
-            if (source.type === 'image') copy.img = source.img;
-            shapes.push(copy);
-            selectedShapeIndex = shapes.length - 1;
-            pageRedoStack[editCurrentPage] = [];
-            redrawPaintCanvas();
-        }
-
-        function renderPdfObjectManager() {
-            const list = document.getElementById('pdf-object-list');
-            if (!list) return;
-            const shapes = pageShapes[editCurrentPage] || [];
-            list.replaceChildren();
-            if (!shapes.length) { list.textContent = 'ยังไม่มีวัตถุที่เพิ่ม'; return; }
-            shapes.forEach((shape, index) => {
-                const button = document.createElement('button');
-                const typeName = shape.type === 'text' ? 'ข้อความ' : shape.type === 'image' ? 'รูปภาพ' : shape.type === 'mask' ? 'ปิดทับ' : 'รูปทรง/เส้น';
-                button.textContent = (index + 1) + '. ' + typeName + (shape.type === 'text' ? ': ' + (shape.text || '').slice(0, 32) : '');
-                button.className = index === selectedShapeIndex ? 'active' : '';
-                button.addEventListener('click', () => { selectedShapeIndex = index; redrawPaintCanvas(); });
-                list.appendChild(button);
-            });
-        }
-
-        function deleteSelectedObject() {
-            if (selectedShapeIndex < 0 || !pageShapes[editCurrentPage]) {
-                document.getElementById('edit-status').innerText = 'กรุณาเลือกวัตถุที่เพิ่มไว้ก่อน';
-                return;
-            }
-            pageRedoStack[editCurrentPage] = [];
-            pageShapes[editCurrentPage].splice(selectedShapeIndex, 1);
-            selectedShapeIndex = -1;
-            redrawPaintCanvas();
-        }
-
         function redrawPaintCanvas() {
             const ctx = editorCanvas.getContext('2d');
             const bg = rawPageCanvases[editCurrentPage];
@@ -2397,26 +1963,7 @@ function createLocalOcrWorker(lang) {
             ctx.drawImage(bg, 0, 0);
 
             const shapes = pageShapes[editCurrentPage] || [];
-            shapes.forEach((shape, index) => {
-                drawSingleShapeOnCtx(ctx, shape);
-                if (index === selectedShapeIndex) {
-                    ctx.save();
-                    ctx.strokeStyle = '#0ea5e9';
-                    ctx.lineWidth = 2;
-                    ctx.setLineDash([8, 5]);
-                    if (shape.type === 'image') ctx.strokeRect(shape.x, shape.y, shape.w, shape.h);
-                    else if (shape.type === 'text') {
-                        ctx.font = `bold ${shape.fontSize}px '${shape.fontFamily || 'Tahoma'}', sans-serif`;
-                        const w = ctx.measureText(shape.text || '').width;
-                        ctx.strokeRect(shape.x-4, shape.y-shape.fontSize-4, w+8, shape.fontSize+10);
-                    } else if (shape.x1 !== undefined) {
-                        ctx.strokeRect(Math.min(shape.x1,shape.x2)-4, Math.min(shape.y1,shape.y2)-4,
-                            Math.abs(shape.x2-shape.x1)+8, Math.abs(shape.y2-shape.y1)+8);
-                    }
-                    ctx.restore();
-                }
-            });
-            renderPdfObjectManager();
+            shapes.forEach(shape => drawSingleShapeOnCtx(ctx, shape));
         }
 
         function undoPaint() {
@@ -2450,7 +1997,6 @@ function createLocalOcrWorker(lang) {
         async function exportEditedPdf() {
             const status = document.getElementById('edit-status');
             status.innerText = 'กำลังประมวลผลและสร้างไฟล์ PDF...';
-
             try {
                 const pdfDocLib = await PDFLib.PDFDocument.load(editPdfBuffer);
                 const libPages = pdfDocLib.getPages();
@@ -2531,7 +2077,7 @@ function createLocalOcrWorker(lang) {
                         if (pageText.length < 10) {
                             status.innerText = `หน้า ${p} เป็น PDF สแกน - กำลังใช้ OCR อ่านภาษา...`;
                             if (!worker) {
-                                worker = await createLocalOcrWorker(lang);
+                                worker = await Tesseract.createWorker(lang);
                             }
                             const viewport = page.getViewport({ scale: 2.0 });
                             const canvas = document.createElement('canvas');
@@ -2557,7 +2103,7 @@ function createLocalOcrWorker(lang) {
                     status.innerText = 'ถอดข้อความจาก PDF สำเร็จ!';
                 } else if (file.type.startsWith('image/')) {
                     showProgress(30, 'กำลังเริ่มกระบวนการ OCR บนรูปภาพ...');
-                    const worker = await createLocalOcrWorker(lang);
+                    const worker = await Tesseract.createWorker(lang);
                     showProgress(60, 'กำลังวิเคราะห์และถอดข้อความ...');
                     const ocrRes = await worker.recognize(file);
                     await worker.terminate();
