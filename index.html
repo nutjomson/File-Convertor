@@ -173,6 +173,10 @@
         .paint-toolbar button:hover { background: #475569; }
         .paint-toolbar button.active { background: var(--primary-color); border-color: #3b82f6; color: white; }
         .paint-divider { width: 1px; height: 25px; background: #475569; margin: 0 4px; }
+        .editor-help { width:100%; padding:10px 14px; border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; border-radius:8px; font-size:13px; line-height:1.55; }
+        .canvas-wrapper canvas { cursor: crosshair; }
+        .paint-toolbar button:disabled { opacity:.45; cursor:not-allowed; }
+        #btn-tool-select.active { background:#0f766e; border-color:#14b8a6; }
 
         /* Live Snippet Split Screen Style */
         .snippet-workspace-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; align-items: start; }
@@ -550,8 +554,8 @@
     <!-- ================= แท็บ 4: PDF Paint Editor ================= -->
     <div id="pdfeditor" class="tab-content">
         <div class="box" onclick="document.getElementById('edit-pdf-input').click()">
-            <span class="box-icon">🎨</span>
-            <strong>เลือกไฟล์ PDF ที่ต้องการแก้ไขด้วยเครื่องมือ Paint</strong>
+            <span class="box-icon">📄</span>
+            <strong>เลือกไฟล์ PDF เพื่อเปิด Full PDF Editor</strong>
             <input type="file" id="edit-pdf-input" accept="application/pdf" style="display:none;">
         </div>
 
@@ -559,9 +563,15 @@
 
         <div id="editor-workspace" class="editor-container" style="display:none;">
             <div class="paint-toolbar">
+                <div class="editor-help">
+                    <strong>วิธีใช้:</strong> เลือก “เลือก/แก้ไข” แล้วคลิกข้อความเดิมเพื่อแทนที่ หรือคลิกวัตถุที่เพิ่มไว้เพื่อย้ายตำแหน่ง
+                    · ใช้ “ข้อความ” เพื่อเพิ่มข้อความใหม่ · เลือกวัตถุแล้วกด Delete เพื่อลบ
+                    <br>หมายเหตุ: การแทนที่ข้อความเดิมเป็นการปิดข้อความเดิมด้วยพื้นหลังสีขาวแล้ววางข้อความใหม่เป็นชั้นแก้ไข ไม่ใช่การแก้ไข text object ต้นฉบับภายใน PDF
+                </div>
                 <div class="paint-tool-row">
                     <label>🛠️ เครื่องมือหลัก:</label>
-                    <button id="btn-tool-brush" class="active" onclick="setPaintTool('brush')">✏️ ดินสอ/แปรง</button>
+                    <button id="btn-tool-select" class="active" onclick="setPaintTool('select')">↖️ เลือก/แก้ไข</button>
+                    <button id="btn-tool-brush" onclick="setPaintTool('brush')">✏️ ดินสอ/แปรง</button>
                     <button id="btn-tool-eraser" onclick="setPaintTool('eraser')">🧹 ยางลบ</button>
                     <button id="btn-tool-text" onclick="setPaintTool('text')">🔤 ข้อความ</button>
                     <button id="btn-tool-mask" onclick="setPaintTool('mask')">⬜ ปิดทับ (Mask)</button>
@@ -613,6 +623,7 @@
 
                     <div class="paint-divider"></div>
 
+                    <button onclick="deleteSelectedObject()" style="background:#b45309;">ลบวัตถุที่เลือก</button>
                     <button onclick="undoPaint()" style="background:#4b5563;">↩️ ย้อนกลับ</button>
                     <button onclick="redoPaint()" style="background:#4b5563;">↪️ ทำซ้ำ</button>
                     <button onclick="clearCurrentPagePaint()" style="background:#dc3545;">🗑️ ล้างหน้านี้</button>
@@ -1702,7 +1713,12 @@ function createLocalOcrWorker(lang) {
         let editPdfBuffer = null;
         let editCurrentPage = 1;
         let editTotalPages = 0;
-        let currentPaintTool = 'brush';
+        let currentPaintTool = 'select';
+        let pageTextHitBoxes = {};
+        let selectedShapeIndex = -1;
+        let dragShapeIndex = -1;
+        let dragStartPos = null;
+        let dragOriginalShape = null;
 
         let pageShapes = {};
         let pageRedoStack = {};
@@ -1727,10 +1743,13 @@ function createLocalOcrWorker(lang) {
                 pageShapes = {};
                 pageRedoStack = {};
                 rawPageCanvases = {};
+                pageTextHitBoxes = {};
+                selectedShapeIndex = -1;
 
                 for (let i = 1; i <= editTotalPages; i++) {
                     pageShapes[i] = [];
                     pageRedoStack[i] = [];
+                    pageTextHitBoxes[i] = [];
                 }
 
                 document.getElementById('editor-workspace').style.display = 'flex';
@@ -1755,6 +1774,26 @@ function createLocalOcrWorker(lang) {
 
             await page.render({ canvasContext: ctx, viewport: viewport }).promise;
 
+            // Build clickable text regions from the PDF text layer.
+            // These regions allow users to select and replace existing text visually.
+            const textContent = await page.getTextContent();
+            pageTextHitBoxes[pageNum] = textContent.items
+                .filter(item => item.str && item.str.trim())
+                .map(item => {
+                    const tx = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+                    const h = Math.max(10, Math.abs(item.height || item.transform[3] || 10) * viewport.scale);
+                    const w = Math.max(8, (item.width || item.str.length * 5) * viewport.scale);
+                    return {
+                        text: item.str,
+                        x: tx[0],
+                        y: tx[1] - h,
+                        w,
+                        h,
+                        fontSize: Math.max(8, Math.abs(item.transform[3] || h / viewport.scale) * viewport.scale),
+                        fontFamily: 'Tahoma'
+                    };
+                });
+
             const bgCanvas = document.createElement('canvas');
             bgCanvas.width = viewport.width;
             bgCanvas.height = viewport.height;
@@ -1777,7 +1816,10 @@ function createLocalOcrWorker(lang) {
             if (activeBtn) activeBtn.classList.add('active');
 
             const textProps = document.getElementById('text-properties');
-            textProps.style.display = (tool === 'text') ? 'flex' : 'none';
+            textProps.style.display = (tool === 'text' || tool === 'select') ? 'flex' : 'none';
+            editorCanvas.style.cursor = tool === 'select' ? 'default' : (tool === 'text' ? 'text' : 'crosshair');
+            selectedShapeIndex = -1;
+            redrawPaintCanvas();
         }
 
         const editorCanvas = document.getElementById('editor-canvas');
@@ -1797,18 +1839,91 @@ function createLocalOcrWorker(lang) {
             return { x: (touch.clientX - rect.left) * scaleX, y: (touch.clientY - rect.top) * scaleY };
         }
 
+        function hitTestShape(shape, x, y) {
+            const pad = 10;
+            if (shape.type === 'text') {
+                const ctx = editorCanvas.getContext('2d');
+                ctx.font = `bold ${shape.fontSize}px '${shape.fontFamily || 'Tahoma'}', sans-serif`;
+                const w = ctx.measureText(shape.text || '').width;
+                return x >= shape.x - pad && x <= shape.x + w + pad && y >= shape.y - shape.fontSize - pad && y <= shape.y + pad;
+            }
+            if (shape.type === 'image') return x >= shape.x - pad && x <= shape.x + shape.w + pad && y >= shape.y - pad && y <= shape.y + shape.h + pad;
+            if (shape.path && shape.path.length) {
+                const xs = shape.path.map(p => p.x), ys = shape.path.map(p => p.y);
+                return x >= Math.min(...xs)-pad && x <= Math.max(...xs)+pad && y >= Math.min(...ys)-pad && y <= Math.max(...ys)+pad;
+            }
+            if (shape.x1 !== undefined) return x >= Math.min(shape.x1,shape.x2)-pad && x <= Math.max(shape.x1,shape.x2)+pad && y >= Math.min(shape.y1,shape.y2)-pad && y <= Math.max(shape.y1,shape.y2)+pad;
+            return false;
+        }
+
+        function moveShape(shape, dx, dy) {
+            if (shape.x !== undefined) shape.x += dx;
+            if (shape.y !== undefined) shape.y += dy;
+            if (shape.x1 !== undefined) { shape.x1 += dx; shape.x2 += dx; shape.y1 += dy; shape.y2 += dy; }
+            if (shape.path) shape.path = shape.path.map(p => ({x:p.x+dx,y:p.y+dy}));
+        }
+
+        function replaceExistingPdfText(hit) {
+            const replacement = prompt('แก้ไขข้อความเดิม:', hit.text);
+            if (replacement === null || replacement === hit.text) return;
+            const mask = {type:'mask', x1:hit.x-2, y1:hit.y-2, x2:hit.x+hit.w+2, y2:hit.y+hit.h+2, color:'#ffffff', strokeWidth:1};
+            const text = {
+                type:'text', x:hit.x, y:hit.y+hit.h*0.88, text:replacement,
+                color:document.getElementById('paint-color').value === '#ff0000' ? '#111111' : document.getElementById('paint-color').value,
+                fontSize:hit.fontSize, fontFamily:document.getElementById('paint-font-family').value || hit.fontFamily
+            };
+            pageShapes[editCurrentPage].push(mask, text);
+            pageRedoStack[editCurrentPage] = [];
+            selectedShapeIndex = pageShapes[editCurrentPage].length - 1;
+            redrawPaintCanvas();
+            document.getElementById('edit-status').innerText = 'แทนที่ข้อความบนหน้าเอกสารแล้ว (ยังสามารถ Undo ได้)';
+        }
+
         // Mouse Handlers
         editorCanvas.addEventListener('mousedown', (e) => {
             if (!editPdfDoc) return;
-            isDrawing = true;
             const pos = getCanvasMousePos(e);
             startX = pos.x; startY = pos.y;
+
+            if (currentPaintTool === 'select') {
+                const shapes = pageShapes[editCurrentPage] || [];
+                let found = -1;
+                for (let i = shapes.length - 1; i >= 0; i--) {
+                    if (hitTestShape(shapes[i], pos.x, pos.y)) { found = i; break; }
+                }
+                if (found >= 0) {
+                    selectedShapeIndex = found;
+                    dragShapeIndex = found;
+                    dragStartPos = pos;
+                    dragOriginalShape = JSON.parse(JSON.stringify({...shapes[found], img:undefined}));
+                    redrawPaintCanvas();
+                    return;
+                }
+                selectedShapeIndex = -1;
+                const textHits = (pageTextHitBoxes[editCurrentPage] || []).filter(t =>
+                    pos.x >= t.x-3 && pos.x <= t.x+t.w+3 && pos.y >= t.y-3 && pos.y <= t.y+t.h+3
+                );
+                if (textHits.length) {
+                    const hit = textHits.sort((a,b) => (a.w*a.h)-(b.w*b.h))[0];
+                    replaceExistingPdfText(hit);
+                } else redrawPaintCanvas();
+                return;
+            }
+
+            isDrawing = true;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') currentPath = [{ x: startX, y: startY }];
         });
 
         editorCanvas.addEventListener('mousemove', (e) => {
-            if (!isDrawing) return;
             const pos = getCanvasMousePos(e);
+            if (dragShapeIndex >= 0 && currentPaintTool === 'select' && dragStartPos) {
+                const shape = pageShapes[editCurrentPage][dragShapeIndex];
+                moveShape(shape, pos.x - dragStartPos.x, pos.y - dragStartPos.y);
+                dragStartPos = pos;
+                redrawPaintCanvas();
+                return;
+            }
+            if (!isDrawing) return;
             if (currentPaintTool === 'brush' || currentPaintTool === 'eraser') {
                 currentPath.push({ x: pos.x, y: pos.y });
                 redrawPaintCanvas();
@@ -1828,9 +1943,22 @@ function createLocalOcrWorker(lang) {
         });
 
         editorCanvas.addEventListener('mouseup', (e) => {
+            if (dragShapeIndex >= 0) {
+                dragShapeIndex = -1;
+                dragStartPos = null;
+                pageRedoStack[editCurrentPage] = [];
+                return;
+            }
             if (!isDrawing) return;
             isDrawing = false;
             saveShapeFromPos(getCanvasMousePos(e));
+        });
+        window.addEventListener('keydown', (e) => {
+            if ((e.key === 'Delete' || e.key === 'Backspace') &&
+                document.activeElement === document.body && selectedShapeIndex >= 0) {
+                e.preventDefault();
+                deleteSelectedObject();
+            }
         });
 
         // Touch Handlers
@@ -2031,6 +2159,17 @@ function createLocalOcrWorker(lang) {
             ctx.restore();
         }
 
+        function deleteSelectedObject() {
+            if (selectedShapeIndex < 0 || !pageShapes[editCurrentPage]) {
+                document.getElementById('edit-status').innerText = 'กรุณาเลือกวัตถุที่เพิ่มไว้ก่อน';
+                return;
+            }
+            pageRedoStack[editCurrentPage] = [];
+            pageShapes[editCurrentPage].splice(selectedShapeIndex, 1);
+            selectedShapeIndex = -1;
+            redrawPaintCanvas();
+        }
+
         function redrawPaintCanvas() {
             const ctx = editorCanvas.getContext('2d');
             const bg = rawPageCanvases[editCurrentPage];
@@ -2040,7 +2179,25 @@ function createLocalOcrWorker(lang) {
             ctx.drawImage(bg, 0, 0);
 
             const shapes = pageShapes[editCurrentPage] || [];
-            shapes.forEach(shape => drawSingleShapeOnCtx(ctx, shape));
+            shapes.forEach((shape, index) => {
+                drawSingleShapeOnCtx(ctx, shape);
+                if (index === selectedShapeIndex) {
+                    ctx.save();
+                    ctx.strokeStyle = '#0ea5e9';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([8, 5]);
+                    if (shape.type === 'image') ctx.strokeRect(shape.x, shape.y, shape.w, shape.h);
+                    else if (shape.type === 'text') {
+                        ctx.font = `bold ${shape.fontSize}px '${shape.fontFamily || 'Tahoma'}', sans-serif`;
+                        const w = ctx.measureText(shape.text || '').width;
+                        ctx.strokeRect(shape.x-4, shape.y-shape.fontSize-4, w+8, shape.fontSize+10);
+                    } else if (shape.x1 !== undefined) {
+                        ctx.strokeRect(Math.min(shape.x1,shape.x2)-4, Math.min(shape.y1,shape.y2)-4,
+                            Math.abs(shape.x2-shape.x1)+8, Math.abs(shape.y2-shape.y1)+8);
+                    }
+                    ctx.restore();
+                }
+            });
         }
 
         function undoPaint() {
